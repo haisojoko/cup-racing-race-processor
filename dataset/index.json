@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generator": "cup-racing-race-processor 0.3.0",
-  "lastUpdated": "2026-11-18T03:45:54.486126+00:00",
+  "lastUpdated": "2026-12-02T04:11:21.317322+00:00",
   "seasons": {
     "S10": {
       "file": "seasons/S10.json",
@@ -1249,6 +1249,47 @@
         "Mike",
         "Toby",
         "Walnut"
+      ],
+      "dataQuality": []
+    },
+    "S26a": {
+      "file": "seasons/S26a.json",
+      "events": [
+        {
+          "eventId": "2026-12-01-algarve-portimao-2023",
+          "venue": "Algarve Portimao 2023",
+          "venueOrder": 1,
+          "date": "2026-12-01",
+          "track": "csp/2144/../algarve_portimao_2023",
+          "races": 4,
+          "qualifying": 2,
+          "practice": 0,
+          "drivers": 22
+        }
+      ],
+      "drivers": [
+        "Alfred",
+        "Allan",
+        "Arren",
+        "Ben",
+        "Chris",
+        "Clive",
+        "Colin",
+        "DK",
+        "Green Kyle",
+        "Heyzeus",
+        "James",
+        "JingTang",
+        "Josie",
+        "Joyce",
+        "Kevin H",
+        "Lee",
+        "LudaBubble",
+        "Timmy",
+        "Toby",
+        "Walnut",
+        "bkitt",
+        "nonxzero"
       ],
       "dataQuality": []
     },

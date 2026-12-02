@@ -2,12 +2,12 @@
   "schemaVersion": 2,
   "generator": "cup-racing-race-processor 0.3.0",
   "season": "S25",
-  "lastUpdated": "2026-11-18T03:45:54.339542+00:00",
+  "lastUpdated": "2026-12-02T04:11:58.995106+00:00",
   "unprocessed": [],
   "events": [
     {
       "eventId": "2026-10-27-chang",
-      "signature": "be206ffc7adf2699",
+      "signature": "9a9f8d50b07ad54b",
       "venue": "Chang",
       "date": "2026-10-27",
       "track": "csp/2144/../chang",
@@ -5806,7 +5806,7 @@
     },
     {
       "eventId": "2026-11-03-sepang-v2",
-      "signature": "3cd2383149e4cf67",
+      "signature": "2c15e2ad704d9a30",
       "venue": "Sepang V2",
       "date": "2026-11-03",
       "track": "csp/2144/../sepang_v2",
@@ -10920,7 +10920,7 @@
     },
     {
       "eventId": "2026-11-10-singapore-2020",
-      "signature": "6a735244c2751885",
+      "signature": "03b926a186519ad5",
       "venue": "Singapore 2020",
       "date": "2026-11-10",
       "track": "csp/2144/../singapore_2020",
@@ -19400,7 +19400,7 @@
     },
     {
       "eventId": "2026-11-17-00-heartlake",
-      "signature": "48682160651bc718",
+      "signature": "ed787e13f6e7c1f2",
       "venue": "00 Heartlake",
       "date": "2026-11-17",
       "track": "csp/2144/../00_heartlake",
@@ -25276,37 +25276,37 @@
         "sourceFiles": [
           {
             "name": "2026_11_17_21_37_QUALIFY.json",
-            "sha256": "77a4070b2d7f12711cbdee1111c97dea6eb94cfd9b5039dc17a1b3fe107a84d2",
+            "sha256": "89f670c44096a7888f543e2e6acbc9dbc90e255c66666bba9c0d26e0864b00fe",
             "type": "QUALIFY",
             "role": "qual1"
           },
           {
             "name": "2026_11_17_22_15_QUALIFY.json",
-            "sha256": "848e83b30088170c5a207b4c1c1d492ff76de836795d3163aab88a2f16066346",
+            "sha256": "bab1cea7deb1198859178889f5e9d873c62b484b8abb712ca2bcb90d739f5088",
             "type": "QUALIFY",
             "role": "qual2"
           },
           {
             "name": "2026_11_17_21_49_RACE.json",
-            "sha256": "56817d7f01aae2ae486f783507af40d43f68e05cadba6ff47c5ffe5ef76b42df",
+            "sha256": "9387cf4b6ae0e24cad66fe0be6c9a68e269d247c0cb0cdf35ecfee5fc9da8699",
             "type": "RACE",
             "role": "race1"
           },
           {
             "name": "2026_11_17_22_0_RACE.json",
-            "sha256": "ec5cbf7fab904536877e0d67ff6978299b28bec88938f0bee7f2777b721d8b56",
+            "sha256": "41015dce1ace64cb146e9088219f4f377717ebec24a32efb1d9d0e0f3a864354",
             "type": "RACE",
             "role": "race2"
           },
           {
             "name": "2026_11_17_22_28_RACE.json",
-            "sha256": "8b2f33c77f3002a1e12cf94666bafe080ad27efd477aaf6baa5d49bb4cd3bb4e",
+            "sha256": "dbd06762c295f34df126f28ac932a4c31c5ce889e7fb0b44ffb3110e7291e6f6",
             "type": "RACE",
             "role": "race3"
           },
           {
             "name": "2026_11_17_22_39_RACE.json",
-            "sha256": "2ae5df9bb7244d3c849135c56a09b8d7ccfb919c34d88c9f11e29d3b5e084ae3",
+            "sha256": "2bce3cfa2c3f8d3524e524f48b1818811c623646d6c980c4d05d5ea976ea48bd",
             "type": "RACE",
             "role": "race4"
           }
