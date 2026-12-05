@@ -67,6 +67,23 @@ def test_win_leads_the_card_even_with_a_huge_pass_count(tmp_path):
     assert any("40 on-track passes" in b for b in bullets)
 
 
+def test_found_time_reports_the_fastest_later_lap_not_the_last_race(tmp_path):
+    # Charlie's race 2 is his fastest; race 3 is slower than race 1 (e.g. stuck in
+    # reverse-grid traffic). The gain is race 1 -> race 2, and it must still show.
+    season = _season()
+    races = season["events"][0]["races"]
+    races["3"] = _race([("Alpha", 100_000), ("Bravo", 105_000), ("Charlie", 106_000)])
+    for rk, ms in {"1": 61_000, "2": 60_000, "3": 61_500}.items():
+        for e in races[rk]["result"]:
+            if e["driver"] == "Charlie":
+                e["bestLapMs"] = ms
+    ds = _write_dataset(tmp_path, season)
+    out = tmp_path / "out"
+    recap.generate(ds, out, season="S23")
+    charlie = (out / "S23" / "testville" / "charlie.md").read_text()
+    assert "Found time through the day: best lap 1:01.000 (race 1) → 1:00.000 (race 2)." in charlie
+
+
 def test_photo_finish_is_direction_aware(tmp_path):
     ds = _write_dataset(tmp_path, _season())
     out = tmp_path / "out"

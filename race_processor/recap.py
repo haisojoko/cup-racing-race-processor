@@ -520,12 +520,18 @@ def build_anecdotes(
                             f"Late-race charge — gained {gain} "
                             f"{'spot' if gain == 1 else 'spots'} in the last {tail} laps "
                             f"of race {rk}."))
-    # found time through the day
+    # found time through the day: the first race's best lap vs the fastest lap set
+    # in any LATER race. Not the last race's best: a later race can be slower for
+    # reasons that aren't pace (reverse-grid traffic, a messy race), so comparing
+    # to it under-reported the gain or hid it entirely.
     reals = [(rk, ms) for rk, ms in ww.per_race_best if ms]
-    if len(reals) >= 2 and reals[0][1] - reals[-1][1] >= 300:
-        out.append(Anecdote("built_in", "progress", 47,
-                            f"Found time through the day: best lap {_fmt_laptime(reals[0][1])} "
-                            f"→ {_fmt_laptime(reals[-1][1])}."))
+    if len(reals) >= 2:
+        first_rk, first_ms = reals[0]
+        best_rk, best_ms = min(reals[1:], key=lambda x: x[1])
+        if first_ms - best_ms >= 300:
+            out.append(Anecdote("built_in", "progress", 47,
+                                f"Found time through the day: best lap {_fmt_laptime(first_ms)} "
+                                f"(race {first_rk}) → {_fmt_laptime(best_ms)} (race {best_rk})."))
     if ww.flag_push:
         rk, ms = ww.flag_push
         out.append(Anecdote("flag_push", "progress", 44,
