@@ -441,6 +441,11 @@ class Anecdote:
     text: str
 
 
+# Count-based impacts grow with field size (a 22-car reverse grid racks up 40+
+# passes), so they're capped just under a win's 91: a win always leads the card.
+_BELOW_WIN = 90
+
+
 def _season_before(rows: list[RaceRow], sid: str, target_vo: int) -> list[RaceRow]:
     return [r for r in rows if r.season == sid and r.venue_order < target_vo]
 
@@ -506,12 +511,12 @@ def build_anecdotes(
     avg_start = statistics.mean(ww.starts) if ww.starts else None
     if (not reverse_grid and ww.net_gain and ww.net_gain > 0
             and (avg_start is None or avg_start > field_size * 0.33)):
-        out.append(Anecdote("places_gained", "progress", 55 + ww.net_gain * 2,
+        out.append(Anecdote("places_gained", "progress", min(55 + ww.net_gain * 2, _BELOW_WIN),
                             f"Net +{ww.net_gain} places across the weekend."))
     if ww.late_charge:
         gain, seg_laps, rk = ww.late_charge
         tail = max(1, seg_laps - (seg_laps * 2) // 3)
-        out.append(Anecdote("late_charge", "progress", 50 + gain * 3,
+        out.append(Anecdote("late_charge", "progress", min(50 + gain * 3, _BELOW_WIN),
                             f"Late-race charge — gained {gain} "
                             f"{'spot' if gain == 1 else 'spots'} in the last {tail} laps "
                             f"of race {rk}."))
@@ -540,7 +545,7 @@ def build_anecdotes(
         out.append(Anecdote("signature_pass", "competence", 62,
                             f"Passed {passed} in race {rk} and finished ahead."))
     if ww.overtakes >= 3:
-        out.append(Anecdote("overtakes", "competence", 50 + ww.overtakes * 1.2,
+        out.append(Anecdote("overtakes", "competence", min(50 + ww.overtakes * 1.2, _BELOW_WIN),
                             f"{ww.overtakes} on-track passes across the weekend."))
     if ww.contacts == 0 and ww.cuts <= 2 and ww.laps >= 5:
         out.append(Anecdote("clean", "competence", 45,

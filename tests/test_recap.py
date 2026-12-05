@@ -55,6 +55,18 @@ def test_winner_headlines_the_sweep_not_places_gained(tmp_path):
     assert "Clean sweep" in (out / "S23" / "testville" / "alpha.md").read_text()
 
 
+def test_win_leads_the_card_even_with_a_huge_pass_count(tmp_path):
+    season = _season()
+    season["events"][0]["races"]["1"]["overtakes"] = [{"driver": "Alpha", "passed": "Bravo"}] * 40
+    ds = _write_dataset(tmp_path, season)
+    out = tmp_path / "out"
+    recap.generate(ds, out, season="S23")
+    bullets = [l for l in (out / "S23" / "testville" / "alpha.md").read_text().splitlines()
+               if l.startswith("- ")]
+    assert bullets[0].startswith("- Clean sweep")
+    assert any("40 on-track passes" in b for b in bullets)
+
+
 def test_photo_finish_is_direction_aware(tmp_path):
     ds = _write_dataset(tmp_path, _season())
     out = tmp_path / "out"
