@@ -10,4 +10,4 @@
 - Fastest through Sector 1 in the midfield (29.464s).
 - Pushing to the flag — quickest lap of race 1 came on the final lap (1:56.156).
 - 20 racing laps this weekend.
-- Lap consistency: 2.2% (±2.60s).
+- Lap consistency: 2.9% (±3.49s).

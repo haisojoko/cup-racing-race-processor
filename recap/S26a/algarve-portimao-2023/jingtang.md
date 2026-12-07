@@ -8,4 +8,4 @@
 - Led 1 lap of race 4.
 - Pushing to the flag — quickest lap of race 4 came on the final lap (2:01.259).
 - 18 racing laps this weekend.
-- Lap consistency: 2.6% (±3.21s).
+- Lap consistency: 1.8% (±2.18s).

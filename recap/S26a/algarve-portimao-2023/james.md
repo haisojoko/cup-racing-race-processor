@@ -6,5 +6,5 @@
 - Passed Lee on lap 3 of race 2 after chasing within a second for 2 laps.
 - Led 1 lap of race 4.
 - 4 on-track passes across the weekend.
-- Metronomic pace — lap-time spread 0.3% (±0.35s).
+- Metronomic pace — lap-time spread 0.5% (±0.59s).
 - 20 racing laps this weekend.

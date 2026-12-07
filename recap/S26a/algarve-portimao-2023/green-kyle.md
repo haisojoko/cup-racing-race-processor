@@ -8,4 +8,4 @@
 - Fastest through Sector 2 in the midfield (45.108s).
 - Found time through the day: best lap 1:58.221 (race 1) → 1:57.341 (race 3).
 - 20 racing laps this weekend.
-- Lap consistency: 2.3% (±2.75s).
+- Lap consistency: 2.8% (±3.41s).

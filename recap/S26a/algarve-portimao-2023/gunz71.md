@@ -4,5 +4,5 @@
 - Passed Alfred in race 1 and finished ahead.
 - Late-race charge — gained 1 spot in the last 2 laps of race 2.
 - 4 on-track passes across the weekend.
-- Metronomic pace — lap-time spread 1.3% (±1.56s).
 - 19 racing laps this weekend.
+- Lap consistency: 2.1% (±2.63s).

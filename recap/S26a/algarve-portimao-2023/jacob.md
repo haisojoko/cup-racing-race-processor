@@ -7,4 +7,4 @@
 - Pushing to the flag — quickest lap of race 2 came on the final lap (2:11.792).
 - Closest scrap: 2.338s to Joyce (race 1).
 - 20 racing laps this weekend.
-- Lap consistency: 4.5% (±6.38s).
+- Lap consistency: 3.3% (±4.51s).

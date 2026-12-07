@@ -44,8 +44,8 @@ _Within a second at the timing line, lap after lap. Lap numbers are for finding 
 
 ## Lee
 **Race win — P1 at Algarve Portimao 2023.**
-- Passed Ben in race 3 and finished ahead.
-- Closest scrap: 0.767s to James (race 4).
+- Chased James for 3 laps in race 1 — never more than 1.0s behind.
+- Late-race charge — gained 1 spot in the last 2 laps of race 3.
 
 ## James
 **4 podiums at Algarve Portimao 2023.**
@@ -65,16 +65,16 @@ _Within a second at the timing line, lap after lap. Lap numbers are for finding 
 ## Walnut
 **15th Cup Racing season under way.**
 - Passed Kevin H in race 4 and finished ahead.
-- Closest scrap: 1.127s to Arren (race 1).
+- Found time through the day: best lap 1:57.922 (race 1) → 1:56.358 (race 3).
 
 ## Arren
-**Just 0.372s behind Heyzeus at the line (race 4).**
-- Kept Walnut behind for 3 laps in race 2 — never more than 0.7s apart.
+**Kept Walnut behind for 3 laps in race 2 — never more than 0.7s apart.**
+- 5 race nights in a row.
 - Pushing to the flag — quickest lap of race 4 came on the final lap (1:58.896).
 
 ## Heyzeus
 **Photo finish: 0.036s behind DK at the line (race 1).**
-- Passed JingTang in race 4 and finished ahead.
+- Chased Ben for all 5 laps of race 2 — never more than 0.9s behind.
 - Found time through the day: best lap 1:59.152 (race 1) → 1:58.339 (race 2).
 
 ## Toby
@@ -99,7 +99,7 @@ _Within a second at the timing line, lap after lap. Lap numbers are for finding 
 ## Allan
 **Held off Colin by 0.157s at the line (race 2).**
 - 10th Cup Racing season under way.
-- Metronomic pace — lap-time spread 0.9% (±1.05s).
+- Metronomic pace — lap-time spread 1.1% (±1.28s).
 
 ## Colin
 **Photo finish: 0.157s behind Allan at the line (race 2).**
@@ -139,7 +139,7 @@ _Within a second at the timing line, lap after lap. Lap numbers are for finding 
 ## Joyce
 **100th Cup Racing start — race 1.**
 - Back on the grid — first race since S19.
-- Metronomic pace — lap-time spread 1.4% (±1.94s).
+- Found time through the day: best lap 2:16.804 (race 1) → 2:13.268 (race 2).
 
 ## Clive
 **Back on the grid — first race since S19.**

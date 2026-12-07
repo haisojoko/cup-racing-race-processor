@@ -5,4 +5,4 @@
 - Passed Clive in race 4 and finished ahead.
 - Pushing to the flag — quickest lap of race 1 came on the final lap (2:02.396).
 - 19 racing laps this weekend.
-- Lap consistency: 5.6% (±7.48s).
+- Lap consistency: 2.0% (±2.58s).
