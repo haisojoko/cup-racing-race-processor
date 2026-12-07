@@ -20,8 +20,8 @@ Design rules (see the league's recap notes):
   everything else — but rendered as one plain bullet list, with no headline
   emphasis or "More" section. `short=True` keeps only the top few lines.
 - **Honest.** Every line traces to a dataset field. Places-gained is skipped when
-  the grid could not be trusted (`positionChanges is null`). Consistency is
-  measured on sanitised laps. `contacts` counts collisions, not fault, so a high
+  the grid could not be trusted (`positionChanges is null`). Consistency skips
+  the start lap and incident laps. `contacts` counts collisions, not fault, so a high
   count is never framed as a negative — only a clean sheet is mentioned. A car
   that completed under 75% of its class leader's laps is treated as retired: no
   win, podium or season-best line. Late-race charges and lap-1 recoveries count
@@ -29,9 +29,11 @@ Design rules (see the league's recap notes):
 - **Class-aware only where the league is.** On a split-title season (S14, S24a)
   finishes, battles and crowns are within class, like the official results; on
   a combined season (S18a/b) they're overall.
-- **Battles are capped.** At most two battle lines per card (held off, chased
-  down, photo finish, closest scrap, signature pass). `_everyone.md` lists every
-  battle with lap numbers, so they can be found in the replay.
+- **Battles go on both drivers' cards**, each told positively from that side
+  (kept behind / passed after a chase; chased / held off). At most two battle
+  lines per card, real battles and photo finishes first, then signature passes
+  and closest scraps. `_everyone.md` lists every battle with lap numbers, so
+  they can be found in the replay.
 - **Career facts come from the official record** (career.py), never from this
   dataset, which is missing races in every past season. Without the official
   export they are simply left out.
@@ -241,13 +243,15 @@ _CHASE_MIN_LAPS = 2       # line crossings right behind before the pass
 
 @dataclass(frozen=True)
 class Battle:
-    """Two same-group cars within a second at consecutive timing-line crossings,
-    told from the side that came out ahead:
+    """Two same-group cars within a second at consecutive timing-line crossings.
+    ``driver`` is the side that came out ahead, ``rival`` the other; both get
+    the story on their card, told from their own side:
 
     - ``held``: the front car kept the rival behind for the run and finished
-      ahead of them, on the same lap.
+      ahead of them, on the same lap. (The rival: "Chased X for N laps".)
     - ``passed``: the chaser sat right behind, passed on ``pass_lap`` (a
-      clean pass, see _PassCheck), and finished ahead.
+      clean pass, see _PassCheck), and finished ahead. (The rival: "Held off X
+      for N laps".)
 
     Both cars must have taken the flag.
     """
@@ -403,7 +407,7 @@ class Weekend:
     cuts: int = 0
     best_lap: Optional[int] = None
     laps: int = 0
-    cv: Optional[float] = None                # sanitised lap-time coefficient of variation (%)
+    cv: Optional[float] = None                # lap-to-lap spread, % of the lap (see _night_spread)
     lap_sd_ms: Optional[float] = None         # the same consistency in absolute terms (std-dev, ms)
     per_race_best: list[tuple[str, Optional[int]]] = field(default_factory=list)  # (race_key, bestLapMs)
     nearest: Optional[tuple[str, float, str, bool]] = None  # (rival, gap_ms, race_key, rival_ahead)
@@ -413,45 +417,58 @@ class Weekend:
     streak: Optional[tuple[int, float, str]] = None          # (laps, spread_s, race_key)
     laps_led: list[tuple[str, int]] = field(default_factory=list)  # (race_key, laps) in races not won
     battles: list[Battle] = field(default_factory=list)      # battles this driver came out ahead in
+    battles_against: list[Battle] = field(default_factory=list)  # battles where this driver was the rival
     recovery: Optional[tuple[int, int, int, str]] = None     # (places won, after-lap-1, finish, race_key)
 
 
-def _lap_spread(all_laps: list[int]) -> Optional[tuple[float, float]]:
-    """Sanitised lap-time consistency as (coefficient of variation %, std-dev ms).
+# A racing lap this much slower than the driver's best lap of that race had an
+# incident: ~12s on a 2-minute lap, a spin, an off or contact. In our races 81%
+# of racing laps are within 5% of the best; ordinary mistakes stay in, because
+# they ARE consistency. (The result files can't say: contacts carry no lap
+# number and cuts are never logged.)
+_INCIDENT_LAP = 1.10
+_MIN_COMPARISONS = 3   # lap-to-lap comparisons a night needs before it's quoted
 
-    Drops the standing-start lap and anything over 120% of the median
-    (incidents, traffic) before measuring — same idea as the dataset's ``pace``
-    field — and needs three racing laps left. (It used to fall back to every
-    lap when fewer than five were left: in a 5-lap race that put the slow start
-    lap back in and showed everyone at ±3-10s.)
-    """
-    laps = [x for x in all_laps if x]
-    if len(laps) < 4:
+
+def _race_spread(laps: list[int]) -> Optional[tuple[float, float, int]]:
+    """One race's lap-to-lap spread, ready to combine with the night's other
+    races: (sum of squared deviations as a share of the race's mean lap, the
+    same in ms^2, comparisons = laps kept - 1). Drops the standing-start lap,
+    then incident laps (see _INCIDENT_LAP), measured against the best racing
+    lap: with 2-4 racing laps a median gets dragged by the very lap it's
+    judging. A race with one clean racing lap (a 2-lap race) has nothing to
+    compare and adds nothing."""
+    racing = [x for x in laps[1:] if x]
+    if not racing:
         return None
-    med = statistics.median(laps)
-    kept = [x for i, x in enumerate(laps) if i != 0 and x <= 1.2 * med]
-    if len(kept) < 3:
+    best = min(racing)
+    kept = [x for x in racing if x <= best * _INCIDENT_LAP]
+    if len(kept) < 2:
         return None
     mean = statistics.mean(kept)
-    if not mean:
-        return None
-    sd = statistics.pstdev(kept)
-    return sd / mean * 100, sd
+    return (sum(((x - mean) / mean) ** 2 for x in kept), sum((x - mean) ** 2 for x in kept),
+            len(kept) - 1)
 
 
-def _mean_per_race_spread(per_race_laps: list[list[int]]) -> Optional[tuple[float, float]]:
-    """Consistency as the mean of each race's spread (the track-agnostic measure
-    cri uses). Pooling laps across separate races would inflate the spread with
-    between-race differences (fuel, leading vs chasing), so we average per race."""
-    cvs, sds = [], []
+def _night_spread(per_race_laps: list[list[int]]) -> Optional[tuple[float, float]]:
+    """Consistency for the night as (spread %, spread ms): laps compared within
+    each race, then combined across the night's races, so 3-lap races still
+    count. (Comparing within races keeps race-to-race differences, like
+    traffic on a reverse grid, out of it. The old per-race average needed 3+
+    laps after the start, and measuring spread from that few laps race by race
+    makes everyone look steadier than they are.) Quoted from _MIN_COMPARISONS
+    comparisons up: one 5-lap race, or three 3-lap races."""
+    rel = sq = 0.0
+    comparisons = 0
     for laps in per_race_laps:
-        spread = _lap_spread(laps)
+        spread = _race_spread(laps)
         if spread:
-            cvs.append(spread[0])
-            sds.append(spread[1])
-    if not cvs:
+            rel += spread[0]
+            sq += spread[1]
+            comparisons += spread[2]
+    if comparisons < _MIN_COMPARISONS:
         return None
-    return sum(cvs) / len(cvs), sum(sds) / len(sds)
+    return (rel / comparisons) ** 0.5 * 100, (sq / comparisons) ** 0.5
 
 
 def _nearest_rival(race: dict, label: str, split: bool,
@@ -687,6 +704,7 @@ def _aggregate_weekend(event: dict, split: bool = False) -> dict[str, Weekend]:
 
         for b in _battles(race, rk, split):
             w(b.driver).battles.append(b)
+            w(b.rival).battles_against.append(b)
         for label, rec in _lap1_recovery(race, rk, split).items():
             ww = w(label)
             # most places won on track; then the bigger climb from lap 1
@@ -702,7 +720,7 @@ def _aggregate_weekend(event: dict, split: bool = False) -> dict[str, Weekend]:
         ww.best_finish = min(ww.finishes) if ww.finishes else None
         races_laps = per_race_laps.get(label, [])
         ww.laps = sum(len(r) for r in races_laps)
-        spread = _mean_per_race_spread(races_laps)
+        spread = _night_spread(races_laps)
         ww.cv, ww.lap_sd_ms = spread if spread else (None, None)
     return W
 
@@ -727,8 +745,11 @@ class Anecdote:
 _BELOW_WIN = 89
 
 # Lines about a duel with one rival. Two per card at most (J's call): the rest
-# of a busy night's battles are still listed in _everyone.md.
-BATTLE_KINDS = frozenset({"battle_held", "battle_pass", "signature_pass", "photo_finish", "close_battle"})
+# of a busy night's battles are still listed in _everyone.md. Multi-lap battles
+# go first (J wants them on the cards), then a close finish, then a lone pass
+# or the closest scrap.
+_BATTLES = frozenset({"battle_held", "battle_pass", "battle_chase", "battle_defend"})
+BATTLE_KINDS = _BATTLES | {"photo_finish", "signature_pass", "close_battle"}
 _MAX_BATTLE_LINES = 2
 
 
@@ -742,16 +763,19 @@ def _cohort(W: dict[str, Weekend]) -> set[str]:
     return {d for d, ww in W.items() if (ww.best_finish or 99) > 3}
 
 
+def _span(b: Battle) -> str:
+    if b.to_flag and b.first_lap == 1:
+        return f"all {b.laps} laps of race {b.race_key}"
+    if b.to_flag:
+        return f"the last {b.laps} laps of race {b.race_key}"
+    return f"{b.laps} laps in race {b.race_key}"
+
+
 def _battle_anecdote(b: Battle) -> Anecdote:
+    """The battle told by the side that came out ahead."""
     if b.kind == "held":
-        if b.to_flag and b.first_lap == 1:
-            span = f"all {b.laps} laps of race {b.race_key}"
-        elif b.to_flag:
-            span = f"the last {b.laps} laps of race {b.race_key}"
-        else:
-            span = f"{b.laps} laps in race {b.race_key}"
         return Anecdote("battle_held", "competence", min(56 + 3 * b.laps, 74),
-                        f"Kept {b.rival} behind for {span} — never more than "
+                        f"Kept {b.rival} behind for {_span(b)} — never more than "
                         f"{_fmt_upto(b.max_gap_ms)} apart.",
                         rival=b.rival, race=b.race_key)
     return Anecdote("battle_pass", "competence", min(56 + 3 * b.laps, 74),
@@ -760,9 +784,26 @@ def _battle_anecdote(b: Battle) -> Anecdote:
                     rival=b.rival, race=b.race_key)
 
 
+def _battle_anecdote_against(b: Battle) -> Anecdote:
+    """The same battle told by the other side: still a fight worth naming."""
+    if b.kind == "held":
+        return Anecdote("battle_chase", "competence", min(52 + 3 * b.laps, 70),
+                        f"Chased {b.driver} for {_span(b)} — never more than "
+                        f"{_fmt_upto(b.max_gap_ms)} behind.",
+                        rival=b.driver, race=b.race_key)
+    return Anecdote("battle_defend", "competence", min(52 + 3 * b.laps, 70),
+                    f"Held off {b.driver} for {b.laps} laps in race {b.race_key} — never more "
+                    f"than {_fmt_upto(b.max_gap_ms)} apart.",
+                    rival=b.driver, race=b.race_key)
+
+
 def _cap_battles(out: list[Anecdote]) -> list[Anecdote]:
-    """Keep the strongest _MAX_BATTLE_LINES battle lines, drop the rest."""
-    duels = sorted((a for a in out if a.kind in BATTLE_KINDS), key=lambda a: a.impact, reverse=True)
+    """Keep _MAX_BATTLE_LINES battle lines: multi-lap battles first, then a
+    close finish, then a lone pass or the closest scrap (strongest first
+    within each)."""
+    def rank(a: Anecdote) -> tuple[int, float]:
+        return (0 if a.kind in _BATTLES else 1 if a.kind == "photo_finish" else 2, -a.impact)
+    duels = sorted((a for a in out if a.kind in BATTLE_KINDS), key=rank)
     dropped = {id(a) for a in duels[_MAX_BATTLE_LINES:]}
     return [a for a in out if id(a) not in dropped]
 
@@ -890,16 +931,25 @@ def build_anecdotes(
     # lap improvement ("found time", same car/track) is the honest version above.
 
     # --- Competence --------------------------------------------------------- #
-    # battles: the longest run per kind+rival+race; a held battle absorbs the
-    # finish-line gap to the same rival in the same race (see Relatedness)
+    # battles, both sides: the longest run per kind+rival+race. A battle that
+    # ended with the same finishing order absorbs the finish-line gap to that
+    # rival in that race (see Relatedness): keyed by (rival finished ahead?,
+    # rival, race).
     duel_lines: dict[tuple[str, str, str], Anecdote] = {}
+    at_flag: dict[tuple[bool, str, str], Anecdote] = {}
     for b in sorted(ww.battles, key=lambda b: (-b.laps, b.max_gap_ms, b.race_key)):
         key = (b.kind, b.rival, b.race_key)
         if key not in duel_lines:
             duel_lines[key] = _battle_anecdote(b)
             if b.kind == "held":
-                duel_lines[("flag", b.rival, b.race_key)] = duel_lines[key]
-    out.extend(a for k, a in duel_lines.items() if k[0] != "flag")
+                at_flag.setdefault((False, b.rival, b.race_key), duel_lines[key])
+    for b in sorted(ww.battles_against, key=lambda b: (-b.laps, b.max_gap_ms, b.race_key)):
+        key = ("against-" + b.kind, b.driver, b.race_key)
+        if key not in duel_lines:
+            duel_lines[key] = _battle_anecdote_against(b)
+            if b.kind == "held":
+                at_flag.setdefault((True, b.driver, b.race_key), duel_lines[key])
+    out.extend(duel_lines.values())
     if ww.passes_held:
         # the biggest scalp held to the flag, unless a battle line already tells that pass
         told = {(k[1], k[2]) for k in duel_lines if k[0] == "passed"}
@@ -943,10 +993,11 @@ def build_anecdotes(
     if ww.nearest:
         rival, gap, rk, rival_ahead = ww.nearest
         tight = max(0.0, 30.0 - min(gap / 1000.0, 3.0) * 10.0)
-        held = duel_lines.get(("flag", rival, rk))
-        if held is not None and not rival_ahead:
+        held = at_flag.get((rival_ahead, rival, rk))
+        if held is not None:
             # the same duel, decided at the line: one line, not two
-            held.text = held.text[:-1] + f", {_fmt_gap(gap)} at the flag."
+            photo = " — a photo finish" if gap <= 200 else ""
+            held.text = held.text[:-1] + f", {_fmt_gap(gap)} at the flag{photo}."
             held.impact = max(held.impact, 60 + tight if gap <= 500 else 34 + tight)
         elif gap <= 500:
             # "photo finish" only when it really was one

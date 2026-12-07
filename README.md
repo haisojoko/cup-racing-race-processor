@@ -138,15 +138,23 @@ never sweeps every superlative. The honesty rules:
   is flagged, and the night gets no sweep claim or lap total.
 - Places-gained is skipped on reverse grids and untrusted grids. "Clean weekend"
   means no contact only: the result files have never logged a cut.
+- **Consistency** leaves out the start lap and any lap 10%+ slower than the
+  driver's best lap of that race (a spin, an off, contact). Laps are compared
+  within each race and the comparisons combined across the night, so 3-lap
+  races count and 2-lap races (one racing lap) drop out on their own. Quoted
+  from 3 comparisons up; "Metronomic pace" at 1.5% or less.
 
 Official standings and penalties stay in the league's own records.
 
-**Battles** — a rival kept behind within a second for 3+ laps, or chased within
-a second for 2+ laps and then passed cleanly — and **lap-1 recoveries** (lost
-2+ places on lap 1 off a qualifying grid, won 3+ back by passing) come from the
-lap-by-lap timing. A card carries at most two battle lines (with photo
-finishes, close scraps and signature passes); the rest are still listed in
-`_everyone.md`.
+**Battles** — a rival kept within a second for 3+ laps, or chased within a
+second for 2+ laps and then passed cleanly — come from the lap-by-lap timing
+and go on **both** drivers' cards, each told from their own side ("Kept Walnut
+behind for 3 laps…" / "Chased Arren for 3 laps…"; "Passed Arren on lap 4 after
+chasing…" / "Held off Josie for 2 laps…"). A card carries at most two battle
+lines: multi-lap battles first, then a close finish, then a lone pass or the
+closest scrap. Every battle is also listed in `_everyone.md` with lap numbers.
+**Lap-1 recoveries** (lost 2+ places on lap 1 off a qualifying grid, won 3+
+back by passing) come from the same timing.
 
 **Career milestones** — debut, first win / podium / top 5 / top 10, career-best
 finish, best result in seasons, 25th/50th/100th start, Nth win and podium, Nth

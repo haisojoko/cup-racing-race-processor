@@ -93,14 +93,16 @@ def test_photo_finish_is_direction_aware(tmp_path):
     recap.generate(ds, out, season="S23")
     folder = out / "S23" / "testville"
 
-    charlie = (folder / "charlie.md").read_text()
-    assert "Photo finish: 0.059s behind Bravo" in charlie   # Charlie lost the scrap
+    # They were within a second every lap, so each card tells the battle from
+    # its own side, with the finish-line gap folded in (one line, not two).
+    charlie = (folder / "charlie.md").read_text()            # Charlie lost the scrap
+    assert ("Chased Bravo for all 10 laps of race 2 — never more than 0.1s behind, "
+            "0.059s at the flag — a photo finish.") in charlie
+    assert "Kept Bravo" not in charlie
 
-    # Bravo won it — never "behind". They were within a second every lap, so the
-    # finish-line gap is folded into the battle line instead of a second line.
-    bravo = (folder / "bravo.md").read_text()
+    bravo = (folder / "bravo.md").read_text()                # Bravo won it — never "behind"
     assert ("Kept Charlie behind for all 10 laps of race 2 — never more than 0.1s apart, "
-            "0.059s at the flag.") in bravo
+            "0.059s at the flag — a photo finish.") in bravo
     assert "behind Charlie" not in bravo
     assert "Held off Charlie" not in bravo
 
@@ -454,9 +456,23 @@ def _bullets(text: str) -> list[str]:
 def test_consistency_ignores_the_standing_start_in_a_five_lap_race():
     # Josie's real S26a race 1: the start lap is 8s slower than the rest. It used
     # to be kept (fewer than five laps left), so everyone read as ±3-10s.
-    cv, sd = recap._lap_spread([122_502, 114_920, 115_531, 114_756, 114_718])
+    cv, sd = recap._night_spread([[122_502, 114_920, 115_531, 114_756, 114_718]])
     assert cv < 0.5 and sd < 400
-    assert recap._lap_spread([122_502, 114_920, 115_531]) is None   # under 3 racing laps
+    assert recap._night_spread([[122_502, 114_920, 115_531]]) is None   # one comparison isn't enough
+
+
+def test_consistency_combines_short_races_and_skips_incidents():
+    # Three 3-lap races: 2 racing laps each, one comparison per race -> quoted.
+    three_lap = [[122_000, 115_000, 115_400]] * 3
+    cv, sd = recap._night_spread(three_lap)
+    assert round(sd) == 283 and cv < 0.3        # laps 0.4s apart: spread 0.28s
+    # A 2-lap race (Nordschleife) has one racing lap: nothing to compare, adds nothing.
+    assert recap._night_spread([[530_000, 500_000]] * 4) is None
+    assert recap._night_spread(three_lap + [[530_000, 500_000]]) == (cv, sd)
+    # A lap 12% off the best (a spin, an off) is an incident, not inconsistency.
+    clean = [[122_000, 115_000, 115_300, 115_100, 115_200]]
+    with_spin = [[122_000, 115_000, 115_300, 128_800, 115_100, 115_200]]
+    assert recap._night_spread(with_spin) == recap._night_spread(clean)
 
 
 def test_chasing_down_and_passing_a_rival(tmp_path):
@@ -469,7 +485,8 @@ def test_chasing_down_and_passing_a_rival(tmp_path):
     folder = tmp_path / "out" / "S23" / "testville"
     assert ("Passed Al on lap 4 of race 1 after chasing within a second for 3 laps."
             in (folder / "bea.md").read_text())
-    assert "Kept" not in (folder / "al.md").read_text()      # the side that lost gets nothing
+    # the side that lost the battle still gets it on their card, told from their side
+    assert "Held off Bea for 3 laps in race 1 — never more than 0.3s apart." in (folder / "al.md").read_text()
     assert ("Race 1, laps 1–4: Bea chased Al within a second and passed on lap 4."
             in (folder / "_everyone.md").read_text())
 
@@ -487,6 +504,8 @@ def test_two_battle_lines_per_card_but_every_battle_in_everyone(tmp_path):
     everyone = (folder / "_everyone.md").read_text()
     for rival in ("Xan", "Yul", "Zed"):
         assert f"Dee kept {rival} behind to the flag" in everyone
+    assert ("Chased Dee for all 10 laps of race 1 — never more than 0.9s behind, 0.900s at the flag."
+            in (folder / "xan.md").read_text())          # the battle is on the rival's card too
 
 
 def _recovery_race(grid, overtakes):
@@ -833,8 +852,12 @@ def test_first_time_ahead_ignores_a_rival_who_retired_on_track_in_an_exported_ro
 
 
 def test_photo_finish_only_when_it_was_one(tmp_path):
+    # Charlie closes a 1.2s gap on the last lap to finish 0.3s behind: close at
+    # the line, but no battle before it.
     season = _season()
-    for e in season["events"][0]["races"]["2"]["result"]:
+    race = season["events"][0]["races"]["2"]
+    race["laps"]["Charlie"] = [11_700] + [10_500] * 8 + [9_600]
+    for e in race["result"]:
         if e["driver"] == "Charlie":
             e["totalTimeMs"] = 105_300
     ds = _write_dataset(tmp_path, season)
@@ -842,3 +865,16 @@ def test_photo_finish_only_when_it_was_one(tmp_path):
     charlie = (tmp_path / "out" / "S23" / "testville" / "charlie.md").read_text()
     assert "Just 0.300s behind Bravo at the line (race 2)." in charlie
     assert "Photo finish" not in charlie
+
+
+def test_real_battles_win_the_two_battle_slots():
+    A = recap.Anecdote
+    kept = recap._cap_battles([A("signature_pass", "competence", 62, "pass"),
+                               A("close_battle", "relatedness", 64, "scrap"),
+                               A("battle_chase", "competence", 58, "chase"),
+                               A("laps", "floor", 15, "laps")])
+    assert [a.text for a in kept] == ["scrap", "chase", "laps"]   # the lone pass makes way
+    kept = recap._cap_battles([A("photo_finish", "relatedness", 86, "photo"),
+                               A("battle_held", "competence", 65, "held"),
+                               A("battle_defend", "competence", 58, "defend")])
+    assert [a.text for a in kept] == ["held", "defend"]           # two battles beat a close finish
