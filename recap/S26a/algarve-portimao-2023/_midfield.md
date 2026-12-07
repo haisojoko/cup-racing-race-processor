@@ -15,7 +15,7 @@ _On-track results; official standings and penalties may differ._
 - Arren: 7 on-track passes.
 - Green Kyle: 6 on-track passes.
 - Timmy: 6 on-track passes.
-- Nhan: 4 on-track passes.
+- Gunz71: 4 on-track passes.
 
 ## Milestones
 - Lee: 25th Cup Racing season under way.
@@ -34,7 +34,7 @@ _On-track results; official standings and penalties may differ._
 - JingTang: Finished ahead of DK for the first time (race 4), after 5 races together.
 - Timmy: Back on the grid — first race since S24b.
 - Alfred: 5 race nights in a row.
-- Nhan: Cup Racing debut — 4 races in the books, best finish P15.
+- Gunz71: Cup Racing debut — 4 races in the books, best finish P15.
 - Bill: Cup Racing debut — 4 races in the books, best finish P18.
 - Jacob: Cup Racing debut — 4 races in the books, best finish P18.
 - Joyce: 100th Cup Racing start — race 1.

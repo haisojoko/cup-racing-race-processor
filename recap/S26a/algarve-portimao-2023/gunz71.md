@@ -1,4 +1,4 @@
-# Nhan — S26a · Algarve Portimao 2023 · 2026-12-01
+# Gunz71 — S26a · Algarve Portimao 2023 · 2026-12-01
 
 - Cup Racing debut — 4 races in the books, best finish P15.
 - Passed Alfred in race 1 and finished ahead.

@@ -22,7 +22,7 @@ _S26a round 1 is not in the official export yet: milestones use on-track results
 - JingTang: Finished ahead of DK for the first time (race 4), after 5 races together.
 - Timmy: Back on the grid — first race since S24b.
 - Alfred: 5 race nights in a row.
-- Nhan: Cup Racing debut — 4 races in the books, best finish P15.
+- Gunz71: Cup Racing debut — 4 races in the books, best finish P15.
 - Bill: Cup Racing debut — 4 races in the books, best finish P18.
 - Jacob: Cup Racing debut — 4 races in the books, best finish P18.
 - Joyce: 100th Cup Racing start — race 1.
@@ -123,7 +123,7 @@ _Within a second at the timing line, lap after lap. Lap numbers are for finding 
 - Passed Clive in race 2 and finished ahead.
 - Found time through the day: best lap 2:06.276 (race 1) → 2:01.843 (race 4).
 
-## Nhan
+## Gunz71
 **Cup Racing debut — 4 races in the books, best finish P15.**
 - Passed Alfred in race 1 and finished ahead.
 - Late-race charge — gained 1 spot in the last 2 laps of race 2.
