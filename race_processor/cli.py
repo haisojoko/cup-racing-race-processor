@@ -74,6 +74,8 @@ def main(argv: list[str] | None = None) -> None:
                      help="Write only the midfield briefing, not per-driver cards")
     rec.add_argument("--all-rounds", action="store_true", dest="all_rounds",
                      help="Every round of the season, not just the latest one")
+    rec.add_argument("--short", action="store_true",
+                     help="Keep each card to its top 5 lines (default: every true highlight)")
 
     args = parser.parse_args(argv)
 
@@ -88,7 +90,7 @@ def main(argv: list[str] | None = None) -> None:
     elif args.command == "recap":
         _run_recap(args.config, season=args.season, round_no=args.round_no,
                    driver=args.driver, out=args.out, midfield_only=args.midfield_only,
-                   all_rounds=args.all_rounds)
+                   all_rounds=args.all_rounds, short=args.short)
     else:
         parser.print_help()
 
@@ -316,14 +318,20 @@ def _run_roster(config_path: Path | None, output: Path | None) -> None:
 
 def _run_recap(config_path: Path | None, *, season: str | None, round_no: int | None,
                driver: str | None, out: Path | None, midfield_only: bool,
-               all_rounds: bool) -> None:
-    from . import recap
+               all_rounds: bool, short: bool = False) -> None:
+    from . import career, recap
 
     cfg = _load_config(config_path)
     if not (cfg.dataset_dir / "seasons").exists():
         print(f"Error: no dataset at {cfg.dataset_dir}. Run ingest first.", file=sys.stderr)
         sys.exit(1)
     out_dir = out if out is not None else (cfg.root / "recap")
+    official_rows, official_note = career.load_official(cfg.insights_dir)
+    if official_rows is not None:
+        print(f"[RECAP] Career milestones from {official_note}")
+    races_per_round = career.races_per_round(cfg.insights_dir)
+    known_names = (set(cfg.driver_names.values()) | set(cfg.driver_aliases.values())
+                   | {n for slot in cfg.guest_slot_names.values() for n in slot.values()})
 
     try:
         if all_rounds:
@@ -335,9 +343,17 @@ def _run_recap(config_path: Path | None, *, season: str | None, round_no: int | 
             info = recap.generate(cfg.dataset_dir, out_dir, season=tgt_season,
                                   round_no=tgt_round, only_driver=driver,
                                   midfield_only=midfield_only,
-                                  reverse_grid_seasons=cfg.reverse_grid_seasons)
+                                  reverse_grid_seasons=cfg.reverse_grid_seasons,
+                                  official_rows=official_rows,
+                                  official_note=official_note,
+                                  known_names=known_names,
+                                  short=short,
+                                  races_per_round=races_per_round)
             print(f"[RECAP] {info['season']} · {info['venue']} ({info['date']}) — "
-                  f"{info['drivers']} driver card(s)")
+                  f"{info['drivers']} driver card(s), {info['milestones']} milestone(s), "
+                  f"{info['battles']} battle(s)")
+            for note in info["notes"]:
+                print(f"  Note: {note}")
             for name, headline in info["summary"]:
                 print(f"  {name:16} {headline}")
             print(f"Wrote -> {info['out']}")

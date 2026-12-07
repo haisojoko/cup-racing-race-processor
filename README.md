@@ -96,8 +96,8 @@ Lists every driver GUID and the display names it has used, for filling in
 ### `race-processor recap`
 
 Once a race day is in the dataset, write one encouraging **weekend card** per
-driver — the single most meaningful thing they did, plus two supporting facts —
-as Markdown you can paste straight into a Discord DM. Also writes a midfield
+driver — every true highlight of their night, most meaningful first — as
+Markdown you can paste straight into a Discord DM. Also writes a midfield
 briefing for pundits. It only reads the dataset; it never states anything the
 data can't back up.
 
@@ -107,6 +107,7 @@ race-processor recap --season S23             # that season's most recent round
 race-processor recap --season S23 --round 2   # a specific round (venue no. 2)
 race-processor recap --driver Arren           # just one driver's card
 race-processor recap --season S23 --all-rounds # every round of the season, not just the latest
+race-processor recap --short                  # each card cut to its top 5 lines
 race-processor recap --midfield-only          # only the pundit briefing
 ```
 
@@ -114,14 +115,59 @@ Output lands in `recap/<season>/<venue>/`:
 
 | File | What it is |
 |---|---|
-| `<driver>.md` | One card per driver — headline, two supports, and a "More" list |
-| `_everyone.md` | Every card in one file, to skim and pick from |
+| `<driver>.md` | One card per driver — every true highlight as a flat bullet list, most important first (`--short`: the top 5) |
+| `_everyone.md` | The round's milestones, then every battle with race and lap numbers (to find in the replay), then every card's top lines |
 | `_midfield.md` | The midfield briefing — closest battles, movers, milestones |
 
 Cards are positive by design and measured against each driver's **own history**
 and their **midfield peers**, never against the race winner — so the front-runner
-never sweeps every superlative. Places-gained is skipped when the grid couldn't
-be trusted; official standings and penalties stay in the league's own records.
+never sweeps every superlative. The honesty rules:
+
+- **Passes are passes on merit.** A change of order only counts when the
+  passed car was near its best pace that lap (not crashed, spun or hit) and the
+  two cars never touched; a lap-1 pass only counts off a qualifying grid (other
+  grids are inferred). Pass counts, signature passes, late charges and
+  recoveries all use this.
+- **A finish needs the flag.** A car whose last lap ended before the leader
+  finished retired, wherever the result file lists it: no podium or best-result
+  line. A podium needs a fourth finisher in the class, a win a second.
+- **Once the round is in the official export**, finishes come from it
+  (stewards' penalties included), and a dataset name missing from the official
+  round is flagged.
+- **A missing result file** (fewer races than the official season list says)
+  is flagged, and the night gets no sweep claim or lap total.
+- Places-gained is skipped on reverse grids and untrusted grids. "Clean weekend"
+  means no contact only: the result files have never logged a cut.
+
+Official standings and penalties stay in the league's own records.
+
+**Battles** — a rival kept behind within a second for 3+ laps, or chased within
+a second for 2+ laps and then passed cleanly — and **lap-1 recoveries** (lost
+2+ places on lap 1 off a qualifying grid, won 3+ back by passing) come from the
+lap-by-lap timing. A card carries at most two battle lines (with photo
+finishes, close scraps and signature passes); the rest are still listed in
+`_everyone.md`.
+
+**Career milestones** — debut, first win / podium / top 5 / top 10, career-best
+finish, best result in seasons, 25th/50th/100th start, Nth win and podium, Nth
+season, welcome back after a season away, race nights in a row, first time
+finishing ahead of a long-time rival, first pole / fastest lap, and the season
+head-to-head with the nearest rival in the season order ("Ahead of Allan in 9 of
+16 races together this season" — only when leading, or level with a driver
+with the stronger record). These come from
+the league's **official results export** (`insightsDir`, the
+`cup-racing-insights` repo), never from the race files, which are missing races
+in every past season. Run the data deploy before the recap so the export is
+current; the recap prints a `Note:` when it isn't:
+
+- The round you're recapping is usually not exported yet. Its milestones then use
+  on-track results — check them against any penalties before sending.
+- An earlier round missing from the export is filled from on-track results, and
+  named in the note.
+- A driver not in `driverNames` gets no career facts (their history can't be
+  matched) — run `race-processor roster`.
+- No `cup-racing-insights` folder (e.g. on the Windows host): milestones are
+  skipped, everything else works.
 
 ---
 
@@ -139,6 +185,7 @@ Auto-created with defaults on first run. Keys:
 | `trackDisplayNames` | `{}` | Map `TrackName\|TrackConfig` → a nice venue name |
 | `eventGapHours` | `4` | Sessions more than this far apart start a new event |
 | `restartWindowMinutes` | `30` | Window for detecting aborted-restart duplicates |
+| `insightsDir` | `"../cup-racing-insights"` | Repo holding the official results export, for recap career milestones |
 
 Relative paths resolve against the config file's directory. Editing
 `driverNames`, `driverAliases`, or `trackDisplayNames` automatically reprocesses

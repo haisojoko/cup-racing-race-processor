@@ -13,6 +13,9 @@
     "../cup-racing-analysis-tool/data/races",
     "../cup-racing-insights/data/races"
   ],
+  // Recap career milestones (first podium, 100th start...) read the official
+  // results export in this repo. If the folder isn't there, milestones are skipped.
+  "insightsDir": "../cup-racing-insights",
   // GUID -> league name. Run `race-processor roster` to list unmapped GUIDs.
   "driverNames": {
     "76561198056789142": "Josie",

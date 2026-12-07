@@ -31,6 +31,9 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "trackDisplayNames": {},
     "eventGapHours": 4,
     "restartWindowMinutes": 30,
+    # The cup-racing-insights repo: its official results export + parser give the
+    # recap its career milestones. Missing folder = milestones off, nothing else.
+    "insightsDir": "../cup-racing-insights",
 }
 
 _KNOWN_KEYS = set(DEFAULT_CONFIG)
@@ -60,6 +63,9 @@ class Config:
     track_display_names: dict[str, str] = field(default_factory=dict)
     event_gap_hours: float = 4.0
     restart_window_minutes: float = 30.0
+    # Recap-only (career milestones); never affects dataset content, so it is
+    # deliberately left out of fingerprint().
+    insights_dir: Path | None = None
 
     def fingerprint(self) -> str:
         """Stable hash of the config values that affect dataset content.
@@ -156,6 +162,7 @@ def load_config(path: Path, *, warn=print) -> Config:
         track_display_names=dict(merged["trackDisplayNames"]),
         event_gap_hours=float(merged["eventGapHours"]),
         restart_window_minutes=float(merged["restartWindowMinutes"]),
+        insights_dir=resolve(str(merged["insightsDir"])) if merged["insightsDir"] else None,
     )
 
 
