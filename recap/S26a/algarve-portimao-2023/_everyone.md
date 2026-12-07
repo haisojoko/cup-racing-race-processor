@@ -4,8 +4,6 @@ _On-track results; official standings and penalties may differ._
 
 ## Milestones
 
-_S26a round 1 is not in the official export yet: milestones use on-track results. Check them against any penalties before sending._
-
 - Lee: 25th Cup Racing season under way.
 - Chris: Back on the grid — first race since S24b.
 - Chris: 5th Cup Racing season under way.
