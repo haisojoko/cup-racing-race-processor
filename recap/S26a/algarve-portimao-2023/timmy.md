@@ -1,10 +1,11 @@
 # Timmy — S26a · Algarve Portimao 2023 · 2026-12-01
 
-- 17 on-track passes across the weekend.
-- Late-race charge — gained 3 spots in the last 2 laps of race 2.
+- Back on the grid — first race since S24b.
+- Passed Alfred in race 1 and finished ahead.
+- Recovered from P21 after lap 1 to P16 at the flag in race 1.
 - Closest scrap: 0.658s to Kevin H (race 3).
-- Passed Walnut in race 2 and finished ahead.
+- 6 on-track passes across the weekend.
 - Found time through the day: best lap 2:00.029 (race 1) → 1:59.009 (race 4).
-- Pushing to the flag — set the best lap on the final lap of race 4 (1:59.009).
+- Pushing to the flag — quickest lap of race 4 came on the final lap (1:59.009).
 - 20 racing laps this weekend.
-- Lap consistency: 10.6% (±13.70s).
+- Lap consistency: 2.2% (±2.76s).

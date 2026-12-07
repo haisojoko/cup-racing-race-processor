@@ -1,9 +1,8 @@
 # Colin — S26a · Algarve Portimao 2023 · 2026-12-01
 
 - Photo finish: 0.157s behind Allan at the line (race 2).
-- 18 on-track passes across the weekend.
-- Late-race charge — gained 3 spots in the last 2 laps of race 3.
-- Passed Walnut in race 2 and finished ahead.
-- Pushing to the flag — set the best lap on the final lap of race 1 (1:59.114).
+- 25th Cup Racing season under way.
+- Passed Alfred in race 3 and finished ahead.
+- Pushing to the flag — quickest lap of race 1 came on the final lap (1:59.114).
 - 20 racing laps this weekend.
-- Lap consistency: 6.5% (±8.15s).
+- Lap consistency: 2.2% (±2.69s).
