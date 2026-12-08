@@ -206,6 +206,27 @@ def test_roster_writes_template(tmp_path):
     josie = next(r for r in roster["drivers"] if r["guid"] == "guid-josie")
     assert josie["suggested"] == "Josie"
     assert "S20" in josie["seasons"]
+    assert "guestAccount" not in josie
+
+
+def test_roster_labels_the_guest_account(tmp_path, capsys):
+    cfg_path = _make_repo(tmp_path)
+    _seed_event(tmp_path / "inbox" / "S20")
+    for name in ["2026_1_10_20_0_QUALIFY.json", "2026_1_10_20_20_RACE.json"]:
+        p = tmp_path / "inbox" / "S20" / name
+        data = json.loads(p.read_text(encoding="utf-8"))
+        for coll in ("Laps", "Result"):
+            for e in data.get(coll, []):
+                e["DriverGuid"] = "guid-" + e["DriverName"].lower()
+        p.write_text(json.dumps(data), encoding="utf-8")
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    cfg["sharedGuids"] = ["guid-josie"]
+    cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
+
+    main(["--config", str(cfg_path), "roster"])
+    out = capsys.readouterr().out
+    assert "guid-josie  (guest account)" in out
+    assert "1 guest account(s)" in out
 
 
 def test_ingest_preserves_events_when_files_removed(tmp_path):

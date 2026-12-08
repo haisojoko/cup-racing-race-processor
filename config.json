@@ -70,12 +70,18 @@
     "76561198061030324": "Kevin H",
     "76561197971324961": "Bill",
     "76561198425085004": "Jacob",
-    "76561198012270309": "Gunz71"
+    "76561198012270309": "Gunz71",
+    "76561198148318174": "Tim H",
+    "76561198011029696": "Ben",
+    "76561198065694518": "Nic"
   },
   "driverAliases": {
     "WildCard": "Wild Card",
     "Sol": "Ben"
   },
+  // 76561198430304383 is the league's guest account: a different person most nights, so it has
+  // no driverNames entry. Name it per season in guestSlotNames; a season without one shows the
+  // name used that night.
   "sharedGuids": [
     "76561198430304383"
   ],

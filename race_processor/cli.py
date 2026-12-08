@@ -283,24 +283,32 @@ def _run_roster(config_path: Path | None, output: Path | None) -> None:
                         seen[guid][name] += 1
                         seasons[guid].add(folder.name)
 
+    # a guest account is a different person most nights: never a driverNames entry
+    guests = set(cfg.shared_guids) | set(cfg.guest_slot_names)
     rows = []
     for guid, names in seen.items():
         primary = names.most_common(1)[0][0]
-        rows.append({
+        row = {
             "guid": guid,
             "canonicalName": cfg.driver_names.get(guid, ""),
             "namesSeen": [n for n, _ in names.most_common()],
             "suggested": primary,
             "seasons": sorted(seasons[guid], key=_season_sort_key),
-        })
-    rows.sort(key=lambda r: (r["canonicalName"] == "", -sum(seen[r["guid"]].values())))
+        }
+        if guid in guests:
+            row["guestAccount"] = True
+        rows.append(row)
+    rows.sort(key=lambda r: (r["canonicalName"] == "", r.get("guestAccount", False),
+                             -sum(seen[r["guid"]].values())))
 
     mapped = sum(1 for r in rows if r["canonicalName"])
-    print(f"{len(rows)} distinct driver GUIDs — {mapped} already mapped, {len(rows) - mapped} unmapped.")
+    guest = sum(1 for r in rows if not r["canonicalName"] and r.get("guestAccount"))
+    print(f"{len(rows)} distinct driver GUIDs — {mapped} already mapped, {guest} guest account(s), "
+          f"{len(rows) - mapped - guest} unmapped.")
 
     if output is None:
         for r in rows:
-            status = r["canonicalName"] or "(unmapped)"
+            status = r["canonicalName"] or ("(guest account)" if r.get("guestAccount") else "(unmapped)")
             alt = "" if len(r["namesSeen"]) == 1 else f"  aka {r['namesSeen'][1:]}"
             print(f"  {r['guid']}  {status:20} <- {r['suggested']}{alt}")
         print('\nRe-run with `-o driver_roster.json` to write an editable template, '
