@@ -73,7 +73,8 @@
     "76561198012270309": "Gunz71",
     "76561198148318174": "Tim H",
     "76561198011029696": "Ben",
-    "76561198065694518": "Nic"
+    "76561198065694518": "Nic",
+    "76561198044780514": "Chris Jin"
   },
   "driverAliases": {
     "WildCard": "Wild Card",
@@ -88,7 +89,8 @@
   // Track key -> clean venue name. Add entries to strip AC mod prefixes
   // (e.g. "vhe_interlagos" showing as "Vhe Interlagos"). Key is "<track>|<config>".
   "trackDisplayNames": {
-    "csp/2144/../jr_road_atlanta_2022|full": "Road Atlanta"
+    "csp/2144/../jr_road_atlanta_2022|full": "Road Atlanta",
+    "csp/2144/../pittrace|full_36": "Pitt Race"
   },
   "eventGapHours": 4,
   "restartWindowMinutes": 30,
