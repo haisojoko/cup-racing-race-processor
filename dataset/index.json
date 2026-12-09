@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generator": "cup-racing-race-processor 0.3.0",
-  "lastUpdated": "2026-12-08T10:28:13.281546+00:00",
+  "lastUpdated": "2026-12-09T03:55:24.514473+00:00",
   "seasons": {
     "S10": {
       "file": "seasons/S10.json",
@@ -1265,18 +1265,33 @@
           "qualifying": 2,
           "practice": 0,
           "drivers": 22
+        },
+        {
+          "eventId": "2026-12-08-pittrace",
+          "venue": "Pittrace",
+          "venueOrder": 2,
+          "date": "2026-12-08",
+          "track": "csp/2144/../pittrace",
+          "races": 4,
+          "qualifying": 2,
+          "practice": 0,
+          "drivers": 25
         }
       ],
       "drivers": [
+        "Aditya",
         "Alfred",
         "Allan",
+        "Allen Q",
         "Arren",
+        "Austin",
         "Ben",
         "Bill",
         "Chris",
         "Clive",
         "Colin",
         "DK",
+        "Donald",
         "Green Kyle",
         "Gunz71",
         "Heyzeus",
@@ -1287,6 +1302,7 @@
         "Joyce",
         "Kevin H",
         "Lee",
+        "SuHoSin",
         "Timmy",
         "Toby",
         "Walnut"
