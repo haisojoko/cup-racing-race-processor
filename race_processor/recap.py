@@ -51,6 +51,7 @@ from typing import Any, Iterable, Optional
 
 from . import career
 from .career import flag_takers, season_key as _season_sort_key
+from .passes import PassCheck, TRUSTED_GRIDS as _TRUSTED_GRIDS
 
 
 # --------------------------------------------------------------------------- #
@@ -123,43 +124,10 @@ def _group(meta: dict, label: Optional[str], split: bool) -> Optional[str]:
     return (meta.get(label) or {}).get("class") if split else None
 
 
-# Pace against the car's own best lap of the race. Racing laps sit within 1-3%
-# of it, even in a train; an opening lap from a standing start runs ~10% slow
-# (14% at the 75th percentile of qualifying-grid races). Past these, trouble.
-_INCIDENT = 1.06
-_OPENING_INCIDENT = 1.18
-_TRUSTED_GRIDS = ("qualifying", "provided")
-
-
-class _PassCheck:
-    """Was a change of order a pass on merit?
-
-    The dataset's overtakes are every change of running order, so a car that
-    crashed, spun or got hit "was passed" by everyone behind it: at S26a's
-    first round seven drivers were credited with passing Walnut on the lap he
-    lost 50s after contact, two of them the cars he'd touched; and five with
-    passing Lee on the lap 1 he lost 21s in a pile-up. A pass counts when the
-    passed car's lap was close to its best lap of the race, the two cars never
-    touched in that race, and, on lap 1, the grid came from qualifying. Other
-    grids are inferred: the processor assumes every second race of a
-    reverse-grid season is reversed, and S26a's race 2 plainly wasn't (Josie,
-    "P22", led after lap 1)."""
-
-    def __init__(self, race: dict):
-        self.laps = race.get("laps") or {}
-        self.touched = {frozenset((c.get("driver1"), c.get("driver2"))) for c in race.get("contacts") or []}
-        self.trusted_start = race.get("gridSource") in _TRUSTED_GRIDS
-        self.best = {d: min(t[1:]) for d, t in self.laps.items() if len(t) >= 3 and all(t)}
-
-    def clean(self, driver: Optional[str], passed: Optional[str], lap: int) -> bool:
-        t = self.laps.get(passed) or []
-        if not driver or not passed or lap < 1 or lap > len(t) or passed not in self.best:
-            return False
-        if frozenset((driver, passed)) in self.touched:
-            return False
-        if lap == 1 and not self.trusted_start:
-            return False
-        return t[lap - 1] <= self.best[passed] * (_OPENING_INCIDENT if lap == 1 else _INCIDENT)
+# Whether a change of order was a pass on merit: one rule, shared with the
+# dataset's `clean` flag on every overtake (see passes.py). The recap judges
+# from laps and contacts itself, so it gives the same answer on any dataset.
+_PassCheck = PassCheck
 
 
 def _clean_passes(race: dict) -> list[dict]:

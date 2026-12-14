@@ -2,12 +2,12 @@
   "schemaVersion": 2,
   "generator": "cup-racing-race-processor 0.3.0",
   "season": "S9",
-  "lastUpdated": "2026-12-08T10:28:11.491252+00:00",
+  "lastUpdated": "2026-12-14T15:25:53.410493+00:00",
   "unprocessed": [],
   "events": [
     {
       "eventId": "2024-08-13-mugello",
-      "signature": "38a693b64d006554",
+      "signature": "f1cb90028011058e",
       "venue": "Mugello",
       "date": "2024-08-13",
       "track": "csp/0/../mugello",
@@ -1080,43 +1080,50 @@
               "lap": 1,
               "driver": "Lee",
               "passed": "Green Kyle",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": true
             },
             {
               "lap": 1,
               "driver": "Lee",
               "passed": "James",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Colin",
               "passed": "James",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Colin",
               "passed": "Toby",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 2,
               "driver": "James",
               "passed": "Colin",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 4,
               "driver": "Green Kyle",
               "passed": "Lee",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": true
             },
             {
               "lap": 6,
               "driver": "James",
               "passed": "Lee",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             }
           ],
           "result": [
@@ -2126,103 +2133,120 @@
               "lap": 1,
               "driver": "Green Kyle",
               "passed": "Josie",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": true
             },
             {
               "lap": 1,
               "driver": "Lee",
               "passed": "Josie",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": true
             },
             {
               "lap": 1,
               "driver": "Lee",
               "passed": "James",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Colin",
               "passed": "Josie",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": true
             },
             {
               "lap": 1,
               "driver": "Colin",
               "passed": "James",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Colin",
               "passed": "Toby",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Isaac",
               "passed": "James",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Isaac",
               "passed": "Toby",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 2,
               "driver": "Josie",
               "passed": "Colin",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": true
             },
             {
               "lap": 2,
               "driver": "James",
               "passed": "Colin",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": true
             },
             {
               "lap": 2,
               "driver": "James",
               "passed": "Isaac",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": true
             },
             {
               "lap": 4,
               "driver": "Josie",
               "passed": "Lee",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": true
             },
             {
               "lap": 4,
               "driver": "Colin",
               "passed": "James",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 4,
               "driver": "Toby",
               "passed": "Isaac",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 5,
               "driver": "James",
               "passed": "Colin",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 6,
               "driver": "Colin",
               "passed": "James",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 6,
               "driver": "Toby",
               "passed": "James",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             }
           ],
           "result": [
@@ -2466,7 +2490,7 @@
     },
     {
       "eventId": "2024-08-20-pinwheel",
-      "signature": "c75ed0de8f43d40e",
+      "signature": "3af53308931ccb94",
       "venue": "Pinwheel",
       "date": "2024-08-20",
       "track": "csp/0/../pinwheel",
@@ -3710,127 +3734,148 @@
               "lap": 1,
               "driver": "Colin",
               "passed": "Toby",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Colin",
               "passed": "Lee",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": true
             },
             {
               "lap": 1,
               "driver": "Colin",
               "passed": "Green Kyle",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Toby",
               "passed": "Lee",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": true
             },
             {
               "lap": 1,
               "driver": "Toby",
               "passed": "Green Kyle",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Edwin",
               "passed": "Lee",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": true
             },
             {
               "lap": 1,
               "driver": "Edwin",
               "passed": "Green Kyle",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Edwin",
               "passed": "Tawm",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 2,
               "driver": "Lee",
               "passed": "Toby",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 2,
               "driver": "Lee",
               "passed": "Colin",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 2,
               "driver": "Lee",
               "passed": "Edwin",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 3,
               "driver": "James",
               "passed": "Josie",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": true
             },
             {
               "lap": 3,
               "driver": "Green Kyle",
               "passed": "Colin",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 3,
               "driver": "Green Kyle",
               "passed": "Edwin",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 4,
               "driver": "Toby",
               "passed": "Lee",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 4,
               "driver": "Green Kyle",
               "passed": "Lee",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 4,
               "driver": "Colin",
               "passed": "Lee",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 4,
               "driver": "Edwin",
               "passed": "Lee",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 4,
               "driver": "Tawm",
               "passed": "Lee",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 5,
               "driver": "Josie",
               "passed": "James",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 5,
               "driver": "Colin",
               "passed": "Green Kyle",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             }
           ],
           "result": [
@@ -4944,61 +4989,71 @@
               "lap": 1,
               "driver": "Lee",
               "passed": "Toby",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": true
             },
             {
               "lap": 1,
               "driver": "Lee",
               "passed": "Green Kyle",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": true
             },
             {
               "lap": 1,
               "driver": "Colin",
               "passed": "Edwin",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 2,
               "driver": "Green Kyle",
               "passed": "Toby",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": true
             },
             {
               "lap": 2,
               "driver": "Edwin",
               "passed": "Tawm",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 2,
               "driver": "Edwin",
               "passed": "Colin",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 3,
               "driver": "Toby",
               "passed": "Green Kyle",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 3,
               "driver": "Tawm",
               "passed": "Edwin",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 3,
               "driver": "Colin",
               "passed": "Edwin",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 4,
               "driver": "Colin",
               "passed": "Tawm",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             }
           ],
           "result": [
@@ -6082,175 +6137,204 @@
               "lap": 1,
               "driver": "Toby",
               "passed": "James",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": true
             },
             {
               "lap": 1,
               "driver": "Toby",
               "passed": "Josie",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Toby",
               "passed": "Lee",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Green Kyle",
               "passed": "Colin",
-              "positionsGained": 5
+              "positionsGained": 5,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Green Kyle",
               "passed": "James",
-              "positionsGained": 5
+              "positionsGained": 5,
+              "clean": true
             },
             {
               "lap": 1,
               "driver": "Green Kyle",
               "passed": "Tawm",
-              "positionsGained": 5
+              "positionsGained": 5,
+              "clean": true
             },
             {
               "lap": 1,
               "driver": "Green Kyle",
               "passed": "Josie",
-              "positionsGained": 5
+              "positionsGained": 5,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Green Kyle",
               "passed": "Lee",
-              "positionsGained": 5
+              "positionsGained": 5,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Colin",
               "passed": "James",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": true
             },
             {
               "lap": 1,
               "driver": "Colin",
               "passed": "Josie",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Colin",
               "passed": "Lee",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Edwin",
               "passed": "Tawm",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": true
             },
             {
               "lap": 1,
               "driver": "Edwin",
               "passed": "Josie",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Edwin",
               "passed": "Lee",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 2,
               "driver": "James",
               "passed": "Colin",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 2,
               "driver": "James",
               "passed": "Green Kyle",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 2,
               "driver": "Edwin",
               "passed": "Colin",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 2,
               "driver": "Edwin",
               "passed": "Green Kyle",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 2,
               "driver": "Josie",
               "passed": "Colin",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 2,
               "driver": "Josie",
               "passed": "Tawm",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 2,
               "driver": "Josie",
               "passed": "Green Kyle",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 2,
               "driver": "Lee",
               "passed": "Green Kyle",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 3,
               "driver": "Josie",
               "passed": "James",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 3,
               "driver": "Josie",
               "passed": "Edwin",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 3,
               "driver": "Tawm",
               "passed": "Colin",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 3,
               "driver": "Tawm",
               "passed": "Edwin",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 4,
               "driver": "Lee",
               "passed": "Edwin",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 5,
               "driver": "James",
               "passed": "Josie",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 5,
               "driver": "Colin",
               "passed": "Tawm",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             }
           ],
           "result": [
@@ -6585,7 +6669,7 @@
     },
     {
       "eventId": "2024-08-27-gt-dragontrail",
-      "signature": "ad5cdbdd0a60717d",
+      "signature": "e4467bff3f1b3bfb",
       "venue": "Gt Dragontrail",
       "date": "2024-08-27",
       "track": "csp/0/../gt_dragontrail",
@@ -7990,211 +8074,246 @@
               "lap": 1,
               "driver": "James",
               "passed": "Josie",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "James",
               "passed": "Green Kyle",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": true
             },
             {
               "lap": 1,
               "driver": "Brie",
               "passed": "Tawm",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Lee",
               "passed": "Toby",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": true
             },
             {
               "lap": 1,
               "driver": "Lee",
               "passed": "Colin",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": true
             },
             {
               "lap": 1,
               "driver": "Lee",
               "passed": "Tawm",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Toby",
               "passed": "Colin",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Toby",
               "passed": "Tawm",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 2,
               "driver": "Josie",
               "passed": "James",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 2,
               "driver": "Green Kyle",
               "passed": "James",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 2,
               "driver": "Lee",
               "passed": "Brie",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 2,
               "driver": "Lee",
               "passed": "James",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 2,
               "driver": "Colin",
               "passed": "Brie",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 2,
               "driver": "Colin",
               "passed": "Toby",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 2,
               "driver": "Colin",
               "passed": "James",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 2,
               "driver": "Tawm",
               "passed": "Toby",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 2,
               "driver": "Tawm",
               "passed": "James",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 3,
               "driver": "Colin",
               "passed": "Lee",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 3,
               "driver": "Colin",
               "passed": "Green Kyle",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 3,
               "driver": "Colin",
               "passed": "Josie",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 3,
               "driver": "Lee",
               "passed": "Green Kyle",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 3,
               "driver": "Lee",
               "passed": "Josie",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 3,
               "driver": "Brie",
               "passed": "Josie",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 3,
               "driver": "Tawm",
               "passed": "Josie",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 3,
               "driver": "Toby",
               "passed": "Josie",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 3,
               "driver": "James",
               "passed": "Josie",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 4,
               "driver": "Green Kyle",
               "passed": "Lee",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": true
             },
             {
               "lap": 4,
               "driver": "Tawm",
               "passed": "Brie",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 4,
               "driver": "James",
               "passed": "Brie",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 4,
               "driver": "James",
               "passed": "Toby",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 4,
               "driver": "Josie",
               "passed": "Brie",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 4,
               "driver": "Josie",
               "passed": "Toby",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 6,
               "driver": "Lee",
               "passed": "Green Kyle",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 6,
               "driver": "Josie",
               "passed": "James",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 6,
               "driver": "Brie",
               "passed": "James",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             }
           ],
           "result": [
@@ -9349,109 +9468,127 @@
               "lap": 1,
               "driver": "James",
               "passed": "Josie",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Green Kyle",
               "passed": "Josie",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Tawm",
               "passed": "Lee",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Tawm",
               "passed": "Josie",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Colin",
               "passed": "Toby",
-              "positionsGained": 4
+              "positionsGained": 4,
+              "clean": true
             },
             {
               "lap": 1,
               "driver": "Colin",
               "passed": "Brie",
-              "positionsGained": 4
+              "positionsGained": 4,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Colin",
               "passed": "Lee",
-              "positionsGained": 4
+              "positionsGained": 4,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Colin",
               "passed": "Josie",
-              "positionsGained": 4
+              "positionsGained": 4,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Toby",
               "passed": "Brie",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Toby",
               "passed": "Lee",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Toby",
               "passed": "Josie",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 4,
               "driver": "Tawm",
               "passed": "Green Kyle",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 4,
               "driver": "Brie",
               "passed": "Toby",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 4,
               "driver": "Josie",
               "passed": "Toby",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 5,
               "driver": "Colin",
               "passed": "Green Kyle",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 6,
               "driver": "Brie",
               "passed": "Green Kyle",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 6,
               "driver": "Josie",
               "passed": "Green Kyle",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 6,
               "driver": "Toby",
               "passed": "Green Kyle",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             }
           ],
           "result": [
@@ -10616,121 +10753,141 @@
               "lap": 1,
               "driver": "Josie",
               "passed": "James",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Lee",
               "passed": "James",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Brie",
               "passed": "James",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Brie",
               "passed": "Tawm",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": true
             },
             {
               "lap": 1,
               "driver": "Brie",
               "passed": "Green Kyle",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Toby",
               "passed": "James",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Toby",
               "passed": "Tawm",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": true
             },
             {
               "lap": 1,
               "driver": "Toby",
               "passed": "Green Kyle",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Colin",
               "passed": "James",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Colin",
               "passed": "Tawm",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": true
             },
             {
               "lap": 1,
               "driver": "Colin",
               "passed": "Green Kyle",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 2,
               "driver": "Colin",
               "passed": "Toby",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 2,
               "driver": "James",
               "passed": "Toby",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 3,
               "driver": "Brie",
               "passed": "Lee",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 3,
               "driver": "Colin",
               "passed": "Lee",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 3,
               "driver": "James",
               "passed": "Lee",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 3,
               "driver": "Toby",
               "passed": "Lee",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 4,
               "driver": "James",
               "passed": "Colin",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": true
             },
             {
               "lap": 4,
               "driver": "Tawm",
               "passed": "Lee",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 5,
               "driver": "James",
               "passed": "Brie",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             }
           ],
           "result": [
@@ -11015,7 +11172,7 @@
     },
     {
       "eventId": "2024-09-03-00-palmadera",
-      "signature": "13ecdac64df21f97",
+      "signature": "5628625220056088",
       "venue": "00 Palmadera",
       "date": "2024-09-03",
       "track": "csp/0/../00_palmadera",
@@ -12005,49 +12162,57 @@
               "lap": 1,
               "driver": "Toby",
               "passed": "Green Kyle",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": true
             },
             {
               "lap": 1,
               "driver": "Toby",
               "passed": "Lee",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": true
             },
             {
               "lap": 1,
               "driver": "Toby",
               "passed": "James",
-              "positionsGained": 3
+              "positionsGained": 3,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Green Kyle",
               "passed": "Lee",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": true
             },
             {
               "lap": 1,
               "driver": "Green Kyle",
               "passed": "James",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 4,
               "driver": "Lee",
               "passed": "Green Kyle",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 4,
               "driver": "James",
               "passed": "Green Kyle",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 5,
               "driver": "James",
               "passed": "Lee",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             }
           ],
           "result": [
@@ -12859,13 +13024,15 @@
               "lap": 2,
               "driver": "Toby",
               "passed": "Green Kyle",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 6,
               "driver": "Toby",
               "passed": "Lee",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             }
           ],
           "result": [
@@ -13673,49 +13840,57 @@
               "lap": 1,
               "driver": "Lee",
               "passed": "Josie",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": true
             },
             {
               "lap": 1,
               "driver": "Lee",
               "passed": "James",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": true
             },
             {
               "lap": 1,
               "driver": "Toby",
               "passed": "James",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 1,
               "driver": "Toby",
               "passed": "Green Kyle",
-              "positionsGained": 2
+              "positionsGained": 2,
+              "clean": false
             },
             {
               "lap": 2,
               "driver": "James",
               "passed": "Toby",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 3,
               "driver": "Josie",
               "passed": "Lee",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 3,
               "driver": "James",
               "passed": "Lee",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             },
             {
               "lap": 3,
               "driver": "Toby",
               "passed": "Lee",
-              "positionsGained": 1
+              "positionsGained": 1,
+              "clean": false
             }
           ],
           "result": [

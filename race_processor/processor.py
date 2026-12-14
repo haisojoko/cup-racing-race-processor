@@ -13,6 +13,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from .passes import PassCheck
+
 
 # Two ways to canonicalise a driver's name to their Cup Racing name:
 #   _GUID_NAME_MAP  — Steam GUID -> canonical name (preferred; survives Steam
@@ -450,6 +452,12 @@ def process_race(
     position_details = _compute_position_details(laps_by_driver, drivers)
     overtakes = _compute_overtakes(laps_by_driver, drivers, trusted_grid)
     contacts = _map_contacts_to_laps(events_raw, laps_raw, registry)
+    # Flag each pass on merit (see passes.py). The list stays complete: every
+    # change of order is still there for anyone who wants it.
+    check = PassCheck({"laps": laps_by_driver, "contacts": contacts,
+                       "gridSource": meta.get("gridSource")})
+    for o in overtakes:
+        o["clean"] = check.clean(o.get("driver"), o.get("passed"), o.get("lap") or 0)
     pace = _compute_pace(laps_by_driver)
     result = _build_result(results_raw, laps_raw, registry)
     driver_meta = _build_driver_metadata(drivers, registry)
