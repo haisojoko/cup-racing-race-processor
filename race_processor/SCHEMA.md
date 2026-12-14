@@ -129,7 +129,7 @@ Times are ms. Driver maps are keyed by **driver label** (see Driver identity).
 | `positions` | `{label: [int]}` | position after each leader-lap |
 | `positionDetails` | `{label: [{lap, position, lapsCompleted, status}]}` | `status` = `classified` \| `dnf_or_lapped` |
 | `positionChanges` | `{label:{gained,lost,net}}` \| null | **null when gridConfidence is low/unknown** |
-| `overtakes` | `[{lap, driver, passed, positionsGained, clean}]` | every change of running order; `clean` = a pass on merit (see caveats) |
+| `overtakes` | `[{lap, driver, passed, positionsGained}]` | on-track passes (see caveats) |
 | `qualVsRace` | `{label:{qualPosition,finishPosition,delta}}` \| null | null when no qualifying preceded the race |
 | `result` | `[{driver,driverKey,guid,carId,car,position,classPosition?,totalTimeMs,bestLapMs,laps,ballast,restrictor}]` | classified finishing order |
 | `contacts` | `[{lap,lapConfidence,driver1,driver2,impactSpeed,worldPosition?}]` | collisions (see caveats) |
@@ -206,18 +206,6 @@ unreliable start order.
   Mirror pairs — same unordered pair, contact points within 3 m, not a
   different known lap — are collapsed to one contact (higher impact kept), so
   counts reflect physical collisions, not log lines.
-- **Count `clean` overtakes, not the whole list.** `overtakes` holds every
-  change of running order between two laps, so a car that spun, crashed or was
-  hit is "passed" by every car that went by, and lap-1 moves are measured from
-  the grid even when it was only inferred. `clean: true` marks a pass on merit:
-  the passed car's lap was within 6% of its own best racing lap (18% on lap 1),
-  the two cars never touched in that race (contacts carry no lap, so any
-  contact rules the pair out), and on lap 1 the grid came from qualifying
-  (`gridSource` `qualifying` or `provided`). About one overtake in five is
-  clean. Any "passes made" figure should count only these. The rule lives in
-  `race_processor/passes.py` and is shared with the recap. Builds made before
-  the flag existed have no `clean` key; the consumers then fall back to
-  counting every overtake (the old behaviour).
 - **Overtakes include lapped traffic.** A pass is any classified-vs-classified
   position swap between consecutive leader-laps; being lapped/unlapped is not
   distinguished.

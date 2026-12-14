@@ -270,8 +270,7 @@ dataset/
 
 See **[dataset/SCHEMA.md](dataset/SCHEMA.md)** for the complete schema. In short,
 each race records per driver: lap & sector times, cuts, tyres, lap-by-lap
-positions, positions gained/lost, derived overtakes (each flagged `clean` when
-it was a pass on merit — count those), qualifying-vs-race deltas,
+positions, positions gained/lost, derived overtakes, qualifying-vs-race deltas,
 pace, the finishing result, and car contacts — plus grid inference metadata and
 full provenance (which files fed each event, what was dropped and why).
 
