@@ -1262,7 +1262,9 @@ def _apply_official(W: dict[str, Weekend], record: "career.Career") -> None:
     P5. A driver missing from the official round gets no result lines."""
     for label, ww in W.items():
         starts = record.now.get(label, [])
-        ww.finish_by_race = [(str(s.race), s.pos) for s in starts if s.pos]
+        # one finish per race: a doubled race (two-race nights score double)
+        # is listed twice, but the card tells the night as it was raced
+        ww.finish_by_race = list({str(s.race): s.pos for s in starts if s.pos}.items())
         ww.finishes = [p for _, p in ww.finish_by_race]
         ww.field_by_race = {str(s.race): record.finishers(s.race, label) for s in starts if s.pos}
         ww.best_finish = min(ww.finishes) if ww.finishes else None
@@ -1351,8 +1353,13 @@ def generate(dataset_dir: Path, out_dir: Path, *, season: Optional[str] = None,
             notes.append(f"Not in the official results for this round: {', '.join(absent)}. "
                          "Check who drove (a shared Steam account?); they get no result lines.")
     # A missing result file: the night had more races than the dataset holds.
-    expected = max((races_per_round or {}).get(sid, 0),
-                   max((s.race for ss in record.now.values() for s in ss), default=0) if official_now else 0)
+    # Once the round is exported, its own race count is the truth (a two-race
+    # night is two races, whatever the season's usual count); before that, the
+    # season's count is all there is.
+    if official_now:
+        expected = max((s.race for ss in record.now.values() for s in ss), default=0)
+    else:
+        expected = (races_per_round or {}).get(sid, 0)
     complete = n_races >= expected
     if not complete:
         notes.append(f"The dataset has {n_races} of this night's {expected} races (a result file "

@@ -895,3 +895,46 @@ def test_league_note_shows_in_the_round_notes_briefing_and_named_card(tmp_path):
     assert f"_{line}_" in (folder / "_midfield.md").read_text()
     assert f"_{line}_" in (folder / "alpha.md").read_text()      # shown even with --short
     assert line not in (folder / "bravo.md").read_text()          # only on the named driver's card
+
+
+def test_two_race_night_entered_twice_maps_onto_the_real_races(tmp_path):
+    # League rule: a two-race night runs each race at double length and enters
+    # it twice in the official results (R1 = R2, R3 = R4), so it scores double.
+    # Here Alpha forfeited race 2, so officially Bravo won it.
+    history = _night("S22", 1, ["Alpha", "Charlie", "Bravo"])
+    race1, race2 = ["Alpha", "Bravo", "Charlie"], ["Bravo", "Charlie", "Alpha"]
+    tonight = [_off("S23", 1, r, d, i + 1)
+               for r, order in ((1, race1), (2, race1), (3, race2), (4, race2))
+               for i, d in enumerate(order)]
+    ds = _write_dataset(tmp_path, _season())
+    info = recap.generate(ds, tmp_path / "out", season="S23", official_rows=history + tonight,
+                          races_per_round={"S23": 4})
+    folder = tmp_path / "out" / "S23" / "testville"
+    assert "First Cup Racing win — race 2." in (folder / "bravo.md").read_text()   # the real race, not R3
+    assert not any("result file" in n for n in info["notes"])                     # two races, none missing
+    assert "Clean sweep" not in (folder / "alpha.md").read_text()                  # the forfeit holds
+
+
+def test_entered_twice_needs_every_pair_identical():
+    from race_processor.career import Start, _entered_twice
+    s = lambda race, pos: Start("S1", 1, race, pos)
+    assert _entered_twice({"A": [s(1, 1), s(2, 1), s(3, 2), s(4, 2)], "B": [s(1, 2), s(2, 2)]})
+    assert not _entered_twice({"A": [s(1, 1), s(2, 2), s(3, 2), s(4, 2)]})   # R1 != R2
+    assert not _entered_twice({"A": [s(1, 1), s(2, 1), s(3, 2)]})            # R4 missing
+
+
+def test_first_win_since_headlines_the_card_like_a_win(tmp_path):
+    # "First win since S20" replaces the plain "Race win" line, so it must rank
+    # like one, not sink below "Best result of the season so far".
+    # Bravo's one earlier win: S20 race 1 (so tonight's is his 2nd, no count milestone)
+    history = ([_off("S20", 1, 1, d, i + 1) for i, d in enumerate(["Bravo", "Alpha", "Charlie"])]
+               + [_off("S20", 1, r, d, i + 1) for r in (2, 3, 4)
+                  for i, d in enumerate(["Alpha", "Charlie", "Bravo"])]
+               + _night("S21", 1, ["Alpha", "Charlie", "Bravo"])
+               + _night("S22", 1, ["Alpha", "Charlie", "Bravo"]))
+    tonight = ([_off("S23", 1, 1, d, i + 1) for i, d in enumerate(["Bravo", "Alpha", "Charlie"])]
+               + [_off("S23", 1, 2, d, i + 1) for i, d in enumerate(["Alpha", "Bravo", "Charlie"])])
+    _, card, _ = _cards(tmp_path, _season(), history + tonight)
+    bullets = [line for line in card("bravo").splitlines() if line.startswith("- ")]
+    assert bullets[0] == "- First win since S20 — race 1."
+    assert "Race win" not in card("bravo")          # not said twice

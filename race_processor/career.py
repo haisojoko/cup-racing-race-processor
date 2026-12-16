@@ -205,8 +205,9 @@ class Career:
         season) had in a race tonight: a podium in a three-car class is just
         finishing."""
         mine = self.classes.get(label) if self.split else None
-        return sum(1 for d, starts in self.now.items() for s in starts
-                   if s.race == race and s.pos
+        # count drivers, not entries: a doubled race lists each driver twice
+        return sum(1 for d, starts in self.now.items()
+                   if any(s.race == race and s.pos for s in starts)
                    and (not self.split or self.classes.get(d) == mine))
 
     def comparable(self, a: str, b: str) -> Optional[list[tuple[int, int]]]:
@@ -263,6 +264,18 @@ def _on_track(event: dict, sid: str, split: bool) -> dict[str, list[Start]]:
     return dict(out)
 
 
+def _entered_twice(now: dict[str, list[Start]]) -> bool:
+    """Every driver's official races come in identical pairs (R1 = R2, R3 = R4,
+    ...): a two-race night entered twice so it scores double (see build)."""
+    for starts in now.values():
+        by_race = {s.race: s.pos for s in starts}
+        for r, pos in by_race.items():
+            twin = r + 1 if r % 2 else r - 1
+            if twin not in by_race or by_race[twin] != pos:
+                return False
+    return bool(now)
+
+
 def build(official_rows: Iterable[Any], seasons: dict[str, dict],
           sid: str, target_vo: int) -> Career:
     """Index official results around one target round, filling gaps from the
@@ -311,6 +324,16 @@ def build(official_rows: Iterable[Any], seasons: dict[str, dict],
 
     event = next((ev for ev in (seasons.get(sid) or {}).get("events") or []
                   if ev.get("venueOrder") == target_vo), {})
+    # League rule: a two-race night runs each race (and qualifying) at double
+    # length and enters it twice in the official results, so it scores double:
+    # R1 = R2 is the first race, R3 = R4 the second. Map the copies onto the
+    # real races; both still count (starts, wins, podiums) in career totals,
+    # as the league intends.
+    n_files = len(event.get("races") or {})
+    if now and n_files and len(now_races) == 2 * n_files and _entered_twice(now):
+        now = defaultdict(list, {d: [replace(s, race=(s.race + 1) // 2) for s in ss]
+                                 for d, ss in now.items()})
+        now_races = {(r + 1) // 2 for r in now_races}
     if now and len(now_races) >= len(event.get("races") or {}):
         provisional = False
         # The export has no lap counts. When the saved race files line up with
@@ -449,10 +472,13 @@ def _finish_firsts(label: str, before: list[Start], c: Career, tag: str) -> list
     starts_since = len(before) - 1 - last
     if seasons_ago < 2 or starts_since < 8:
         return []
+    # A win or podium "since" stands in for the card's plain "Race win" (91) or
+    # "Podium" (90) line (ANNOUNCES_WIN / ANNOUNCES_PODIUM), so it carries that
+    # weight: at 76 it sank a comeback win below "Best result of the season".
     if p == 1:
-        return [Fact("win_since", "milestone", 76, f"First win since {then}{tag} — race {rk}.")]
+        return [Fact("win_since", "milestone", 91, f"First win since {then}{tag} — race {rk}.")]
     if p <= 3 and c.finishers(rk, label) >= _FIELD_FOR[3]:
-        return [Fact("podium_since", "milestone", 76,
+        return [Fact("podium_since", "milestone", 90,
                      f"First podium since {then}{tag} — P{p} in race {rk}.")]
     return [Fact("best_since", "milestone", 76, f"Best finish since {then}{tag} — P{p} in race {rk}.")]
 
@@ -662,7 +688,8 @@ def _best_night(label: str, c: Career) -> Optional[Fact]:
             earlier[s.venue_order].append(s.pos)
     earlier = {vo: p for vo, p in earlier.items() if len(p) >= 2 and len(p) == night_races[vo]}
     tonight = max((s.race for starts in c.now.values() for s in starts), default=0)
-    now = [s.pos for s in c.now.get(label, []) if s.pos]
+    # one finish per race: a doubled race (two-race nights) is listed twice
+    now = list({s.race: s.pos for s in c.now.get(label, []) if s.pos}.values())
     if not earlier or len(now) < 2 or len(now) != tonight:
         return None
     avg = sum(now) / len(now)

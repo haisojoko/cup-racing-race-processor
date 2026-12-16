@@ -134,7 +134,13 @@ never sweeps every superlative. The honesty rules:
 - **Once the round is in the official export**, finishes come from it
   (stewards' penalties included), and a dataset name missing from the official
   round is flagged.
-- **A missing result file** (fewer races than the official season list says)
+- **Two-race nights score double** (league rule): each double-length race is
+  entered twice in the official results (R1 = R2, R3 = R4). The recap maps the
+  copies back onto the night's two races, so a card tells the night as raced,
+  while career counts (starts, wins, podiums) include both copies, as the
+  official record does.
+- **A missing result file** (fewer races than the night had: the official
+  round's own count once it's exported, the season's usual count before that)
   is flagged, and the night gets no sweep claim or lap total.
 - Places-gained is skipped on reverse grids and untrusted grids. "Clean weekend"
   means no contact only: the result files have never logged a cut.
