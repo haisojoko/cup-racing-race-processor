@@ -81,3 +81,25 @@ def test_driver_names_loaded_and_in_fingerprint(tmp_path):
     cfg = load_config(tmp_path / "config.json", warn=lambda *_: None)
     assert cfg.driver_names == {"76561198000000000": "Josie"}
     assert cfg.fingerprint() != fp1  # editing driverNames reprocesses affected events
+
+
+def test_race_notes_parsed_and_bad_ones_skipped(tmp_path):
+    (tmp_path / "config.json").write_text(json.dumps({"raceNotes": {"S26a": {"3": [
+        {"race": 2, "drivers": ["James"], "text": "James asked that his win be forfeited."},
+        {"race": "x", "text": "no race number"},
+        {"race": 1, "text": "   "},
+    ]}}}), encoding="utf-8")
+    warnings: list[str] = []
+    cfg = load_config(tmp_path / "config.json", warn=warnings.append)
+    assert cfg.race_notes == {"S26a": {3: ({"race": 2, "drivers": ("James",),
+                                            "text": "James asked that his win be forfeited."},)}}
+    assert len(warnings) == 2
+
+
+def test_race_notes_never_change_the_fingerprint(tmp_path):
+    """A note doesn't change what the result files say: no event reprocesses."""
+    (tmp_path / "config.json").write_text(json.dumps({}), encoding="utf-8")
+    plain = load_config(tmp_path / "config.json", warn=lambda *_: None).fingerprint()
+    (tmp_path / "config.json").write_text(json.dumps({"raceNotes": {"S1": {"1": [
+        {"race": 1, "text": "a note"}]}}}), encoding="utf-8")
+    assert load_config(tmp_path / "config.json", warn=lambda *_: None).fingerprint() == plain

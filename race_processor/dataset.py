@@ -194,6 +194,29 @@ def existing_signatures(season_data: dict | None) -> dict[str, str]:
     return {e["eventId"]: e.get("signature", "") for e in season_data.get("events", [])}
 
 
+def _attach_race_notes(season_id: str, events: list[dict[str, Any]],
+                       race_notes: dict[int, tuple[dict[str, Any], ...]], warn) -> None:
+    """Hand-written notes (config raceNotes) ride on the race they describe, as
+    `race["notes"] = [{text, drivers}]`. Done at assembly, like classes, so
+    events reused from disk carry them too; cleared first, so a note taken out
+    of the config leaves the data."""
+    by_round = {e["venueOrder"]: e for e in events}
+    for e in events:
+        for race in (e.get("races") or {}).values():
+            race.pop("notes", None)
+    for rnd, notes in sorted(race_notes.items()):
+        event = by_round.get(rnd)
+        for note in notes:
+            race = (event.get("races") or {}).get(str(note["race"])) if event else None
+            if race is None:
+                if warn:
+                    warn(f"WARNING [{season_id}] raceNotes: no round {rnd} race {note['race']} "
+                         f"in the dataset yet (note not attached)")
+                continue
+            race.setdefault("notes", []).append(
+                {"text": note["text"], "drivers": list(note["drivers"])})
+
+
 def assemble_season(
     season_id: str,
     event_objects: list[dict[str, Any]],
@@ -201,6 +224,7 @@ def assemble_season(
     class_spec: SeasonClassSpec | None = None,
     *,
     warn=None,
+    race_notes: dict[int, tuple[dict[str, Any], ...]] | None = None,
 ) -> dict[str, Any]:
     """Order events by date, (re)compute venueOrder, wrap in the season record.
 
@@ -211,6 +235,7 @@ def assemble_season(
     ordered = sorted(event_objects, key=lambda e: (e["date"], e["eventId"]))
     for i, e in enumerate(ordered, 1):
         e["venueOrder"] = i
+    _attach_race_notes(season_id, ordered, race_notes or {}, warn)
 
     season: dict[str, Any] = {
         "schemaVersion": SCHEMA_VERSION,

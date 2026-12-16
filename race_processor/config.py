@@ -34,6 +34,10 @@ DEFAULT_CONFIG: dict[str, Any] = {
     # The cup-racing-insights repo: its official results export + parser give the
     # recap its career milestones. Missing folder = milestones off, nothing else.
     "insightsDir": "../cup-racing-insights",
+    # Notes the result files can't carry (a forfeited win, a stewards' call),
+    # shown with that race on the website and in the recap:
+    # {season: {round: [{"race": n, "drivers": [...], "text": "..."}]}}
+    "raceNotes": {},
 }
 
 _KNOWN_KEYS = set(DEFAULT_CONFIG)
@@ -66,6 +70,10 @@ class Config:
     # Recap-only (career milestones); never affects dataset content, so it is
     # deliberately left out of fingerprint().
     insights_dir: Path | None = None
+    # {season_id: {round (venueOrder): ({race, drivers, text}, ...)}}. Attached
+    # to the races at season assembly, so it is left out of fingerprint() too:
+    # a note changes nothing the result files say, so nothing reprocesses.
+    race_notes: dict[str, dict[int, tuple[dict[str, Any], ...]]] = field(default_factory=dict)
 
     def fingerprint(self) -> str:
         """Stable hash of the config values that affect dataset content.
@@ -163,7 +171,30 @@ def load_config(path: Path, *, warn=print) -> Config:
         event_gap_hours=float(merged["eventGapHours"]),
         restart_window_minutes=float(merged["restartWindowMinutes"]),
         insights_dir=resolve(str(merged["insightsDir"])) if merged["insightsDir"] else None,
+        race_notes=_parse_race_notes(merged["raceNotes"], warn),
     )
+
+
+def _parse_race_notes(raw: Any, warn) -> dict[str, dict[int, tuple[dict[str, Any], ...]]]:
+    """raceNotes -> {season: {round: ({race, drivers, text}, ...)}}. A note
+    without a race number or text is skipped with a warning, never fatal."""
+    out: dict[str, dict[int, tuple[dict[str, Any], ...]]] = {}
+    for sid, rounds in dict(raw or {}).items():
+        for rnd, notes in dict(rounds or {}).items():
+            kept = []
+            for note in notes or []:
+                note = note if isinstance(note, dict) else {}
+                text = str(note.get("text") or "").strip()
+                race = str(note.get("race", "")).strip()
+                if not text or not race.isdigit() or not str(rnd).strip().isdigit():
+                    warn(f"WARNING: raceNotes {sid} round {rnd}: a note needs a round, "
+                         f"a race number and text (skipped)")
+                    continue
+                drivers = tuple(str(d).strip() for d in note.get("drivers") or () if str(d).strip())
+                kept.append({"race": int(race), "drivers": drivers, "text": text})
+            if kept:
+                out.setdefault(str(sid).strip(), {})[int(str(rnd).strip())] = tuple(kept)
+    return out
 
 
 def load_or_create_config(root: Path, *, warn=print) -> Config:

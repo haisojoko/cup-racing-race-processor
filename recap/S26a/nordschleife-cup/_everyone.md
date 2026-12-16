@@ -4,6 +4,8 @@ _On-track results; official standings and penalties may differ._
 
 ## Milestones
 
+_Race 2: James took a different car entry and asked that his win be forfeited._
+
 _S26a round 3 is not in the official export yet: milestones use on-track results. Check them against any penalties before sending._
 
 _The dataset has 2 of this night's 4 races (a result file is missing): race numbers on the cards follow the saved files, so check them; lap totals are left out._

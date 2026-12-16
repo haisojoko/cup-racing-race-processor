@@ -96,3 +96,23 @@ def test_publish_mirrors_into_owned_dir(tmp_path):
     assert written == [dest]
     assert (dest / "index.json").exists()
     assert (dest / "seasons" / "S1.json").exists()
+
+
+def test_race_notes_ride_on_their_race_and_leave_when_removed():
+    note = {"race": 1, "drivers": ("A",), "text": "A asked that his win be forfeited."}
+    ev = _event("e", "2026-01-01")
+    season = assemble_season("S1", [ev], [], race_notes={1: (note,)})
+    race = season["events"][0]["races"]["1"]
+    assert race["notes"] == [{"text": "A asked that his win be forfeited.", "drivers": ["A"]}]
+    # the same event reused from disk on the next ingest, note taken out of the config
+    season = assemble_season("S1", season["events"], [])
+    assert "notes" not in season["events"][0]["races"]["1"]
+
+
+def test_race_note_for_a_missing_race_warns_and_is_skipped():
+    warnings: list[str] = []
+    season = assemble_season("S1", [_event("e", "2026-01-01")], [], warn=warnings.append,
+                             race_notes={1: ({"race": 4, "drivers": (), "text": "x"},),
+                                         2: ({"race": 1, "drivers": (), "text": "y"},)})
+    assert "notes" not in season["events"][0]["races"]["1"]
+    assert len(warnings) == 2

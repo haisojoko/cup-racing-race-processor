@@ -3,6 +3,8 @@
 Stories from outside the front three. Ready hooks for pundits.
 _On-track results; official standings and penalties may differ._
 
+_Race 2: James took a different car entry and asked that his win be forfeited._
+
 ## Closest battles
 - Donald vs Walnut: 0.231s at the flag (race 2).
 - Allan vs Heyzeus: 0.347s at the flag (race 1).

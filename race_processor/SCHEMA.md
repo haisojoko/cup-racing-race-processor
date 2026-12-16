@@ -134,6 +134,7 @@ Times are ms. Driver maps are keyed by **driver label** (see Driver identity).
 | `result` | `[{driver,driverKey,guid,carId,car,position,classPosition?,totalTimeMs,bestLapMs,laps,ballast,restrictor}]` | classified finishing order |
 | `contacts` | `[{lap,lapConfidence,driver1,driver2,impactSpeed,worldPosition?}]` | collisions (see caveats) |
 | `pace` | `{label:{avgMs,medianMs,bestMs,lapsUsed}}` | excludes lap 1 and laps >120% of median |
+| `notes` | `[{text, drivers}]` (only when set) | league notes the result files can't carry, from config `raceNotes` (e.g. a win the driver asked to forfeit); `drivers` = who it concerns |
 
 **`position` vs `classPosition`.** `position` is always the **overall** on-track
 order — it is what `laps`, `totalTimeMs` and the gap between cars describe, and

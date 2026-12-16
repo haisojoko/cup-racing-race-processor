@@ -878,3 +878,20 @@ def test_real_battles_win_the_two_battle_slots():
                                A("battle_held", "competence", 65, "held"),
                                A("battle_defend", "competence", 58, "defend")])
     assert [a.text for a in kept] == ["held", "defend"]           # two battles beat a close finish
+
+
+def test_league_note_shows_in_the_round_notes_briefing_and_named_card(tmp_path):
+    season = _season()
+    season["events"][0]["races"]["2"]["notes"] = [
+        {"text": "Alpha took a different car entry and asked that his win be forfeited.",
+         "drivers": ["Alpha"]}]
+    ds = _write_dataset(tmp_path, season)
+    out = tmp_path / "out"
+    info = recap.generate(ds, out, season="S23", short=True)
+    line = "Race 2: Alpha took a different car entry and asked that his win be forfeited."
+    folder = out / "S23" / "testville"
+    assert info["notes"][0] == line
+    assert f"_{line}_" in (folder / "_everyone.md").read_text()
+    assert f"_{line}_" in (folder / "_midfield.md").read_text()
+    assert f"_{line}_" in (folder / "alpha.md").read_text()      # shown even with --short
+    assert line not in (folder / "bravo.md").read_text()          # only on the named driver's card

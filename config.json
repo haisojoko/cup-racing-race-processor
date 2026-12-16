@@ -96,6 +96,17 @@
   },
   "eventGapHours": 4,
   "restartWindowMinutes": 30,
+  // Notes the result files can't carry (a forfeited win, a stewards' call).
+  // Shown with that race on the website's Races page and in the recap (round
+  // notes, midfield briefing, and the card of each driver listed). Keyed by
+  // season, then round number; "race" is the race number that night.
+  "raceNotes": {
+    "S26a": {
+      "3": [
+        {"race": 2, "drivers": ["James"], "text": "James took a different car entry and asked that his win be forfeited."}
+      ]
+    }
+  },
   "guestSlotNames": {
     "76561198430304383": {
       "S10": "Big Mike",

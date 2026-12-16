@@ -189,6 +189,7 @@ def _run_build(config_path: Path | None, *, dry_run: bool, no_publish: bool, reb
         season_data = ds.assemble_season(
             season_id, event_objs, scan.unprocessed,
             cfg.season_classes.get(season_id), warn=lambda m: print(f"  {m}"),
+            race_notes=cfg.race_notes.get(season_id),
         )
         verb = "would write" if dry_run else "wrote"
         for e in season_data["events"]:

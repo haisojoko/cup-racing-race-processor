@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "generator": "cup-racing-race-processor 0.3.0",
   "season": "S26a",
-  "lastUpdated": "2026-12-16T04:08:45.295906+00:00",
+  "lastUpdated": "2026-12-16T17:05:32.621177+00:00",
   "unprocessed": [],
   "events": [
     {
@@ -38045,7 +38045,15 @@
               "finishPosition": 14,
               "delta": -4
             }
-          }
+          },
+          "notes": [
+            {
+              "text": "James took a different car entry and asked that his win be forfeited.",
+              "drivers": [
+                "James"
+              ]
+            }
+          ]
         }
       },
       "practice": [],

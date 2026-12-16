@@ -1154,8 +1154,10 @@ SHORT_LINES = 5   # `--short`: the top lines only
 
 def _render_card(driver: str, sid: str, venue: str, date: str,
                  headline: Anecdote, supports: list[Anecdote], more: list[Anecdote],
-                 limit: Optional[int] = None) -> str:
+                 limit: Optional[int] = None, notes: Iterable[str] = ()) -> str:
     lines = [f"# {driver} — {sid} · {venue} · {date}", ""]
+    for n in notes:                     # league notes about this driver: never cut by --short
+        lines.extend([f"_{n}_", ""])
     bullets = [headline, *supports, *more]
     for a in bullets[:limit] if limit else bullets:
         lines.append(f"- {a.text}")
@@ -1203,7 +1205,8 @@ def _render_everyone(sid: str, venue: str, date: str,
 
 def _render_midfield(sid: str, venue: str, date: str,
                      W: dict[str, Weekend], cohort: set[str],
-                     firsts: list[tuple[str, Anecdote]], reverse_grid: bool = False) -> str:
+                     firsts: list[tuple[str, Anecdote]], reverse_grid: bool = False,
+                     notes: Iterable[str] = ()) -> str:
     # Closest battles — one row per pair (dedupe A-vs-B / B-vs-A), genuinely tight only.
     # Iterate in a fixed order: a set's order changes run to run, and so would the file.
     seen: set[frozenset] = set()
@@ -1230,6 +1233,8 @@ def _render_midfield(sid: str, venue: str, date: str,
     lines = [f"# {sid} · {venue} · {date} — Midfield briefing", "",
              "Stories from outside the front three. Ready hooks for pundits.",
              "_On-track results; official standings and penalties may differ._", ""]
+    for n in notes:
+        lines.extend([f"_{n}_", ""])
 
     def section(head: str, items: list, fmt) -> None:
         if not items:
@@ -1357,6 +1362,18 @@ def generate(dataset_dir: Path, out_dir: Path, *, season: Optional[str] = None,
     pace = _season_pace(seasons[sid], target_vo)
     event_classes = {d: m["class"] for _, race in _races_in_order(event)
                      for d, m in (race.get("drivers") or {}).items() if (m or {}).get("class")}
+    # League notes on this night's races (config raceNotes, carried by the
+    # dataset): first among the round's notes, on the midfield briefing, and
+    # on the card of each driver a note names.
+    league_notes: list[str] = []
+    card_notes: dict[str, list[str]] = {}
+    for rk, race in _races_in_order(event):
+        for n in race.get("notes") or []:
+            line = f"Race {rk}: {n.get('text', '')}"
+            league_notes.append(line)
+            for d in n.get("drivers") or []:
+                card_notes.setdefault(d, []).append(line)
+    notes = league_notes + notes
 
     out_root = out_dir / sid / _slug(venue)
     out_root.mkdir(parents=True, exist_ok=True)
@@ -1393,7 +1410,8 @@ def generate(dataset_dir: Path, out_dir: Path, *, season: Optional[str] = None,
         if not midfield_only:
             (out_root / f"{_slug(label)}.md").write_text(
                 _render_card(label, sid, venue, date, headline, supports, more,
-                             limit=SHORT_LINES if short else None), encoding="utf-8")
+                             limit=SHORT_LINES if short else None,
+                             notes=card_notes.get(label, ())), encoding="utf-8")
         everyone.append((label, headline, supports))
         summary_rows.append((label, headline.text))
 
@@ -1405,7 +1423,8 @@ def generate(dataset_dir: Path, out_dir: Path, *, season: Optional[str] = None,
             _render_everyone(sid, venue, date, everyone, milestones, notes, battles), encoding="utf-8")
     if not only_driver:
         (out_root / "_midfield.md").write_text(
-            _render_midfield(sid, venue, date, W, cohort, firsts, reverse_grid), encoding="utf-8")
+            _render_midfield(sid, venue, date, W, cohort, firsts, reverse_grid,
+                             notes=league_notes), encoding="utf-8")
 
     return {"season": sid, "venue": venue, "date": date, "out": out_root,
             "drivers": len(everyone), "summary": summary_rows,
