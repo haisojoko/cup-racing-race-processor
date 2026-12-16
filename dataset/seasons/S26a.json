@@ -2,12 +2,12 @@
   "schemaVersion": 2,
   "generator": "cup-racing-race-processor 0.3.0",
   "season": "S26a",
-  "lastUpdated": "2026-12-09T07:18:49.517457+00:00",
+  "lastUpdated": "2026-12-16T04:08:45.295906+00:00",
   "unprocessed": [],
   "events": [
     {
       "eventId": "2026-12-01-algarve-portimao-2023",
-      "signature": "90a93aa81794ce61",
+      "signature": "7f49ecff48d11aea",
       "venue": "Algarve Portimao 2023",
       "date": "2026-12-01",
       "track": "csp/2144/../algarve_portimao_2023",
@@ -16036,7 +16036,7 @@
     },
     {
       "eventId": "2026-12-08-pittrace",
-      "signature": "7c55e75a61e1dc0b",
+      "signature": "06db75444cf7a3b1",
       "venue": "Pitt Race",
       "date": "2026-12-08",
       "track": "csp/2144/../pittrace",
@@ -33897,6 +33897,4183 @@
         "notes": []
       },
       "venueOrder": 2
+    },
+    {
+      "eventId": "2026-12-15-ks-nordschleife",
+      "signature": "8fc0e996dba940b3",
+      "venue": "Nordschleife Cup",
+      "date": "2026-12-15",
+      "track": "csp/2144/../ks_nordschleife",
+      "trackConfig": "endurance_cup_108",
+      "qualifying": {
+        "qual1": {
+          "grid": [
+            "Josie",
+            "Walnut",
+            "Chris",
+            "James",
+            "Donald",
+            "Allan",
+            "Ben",
+            "Allen Q",
+            "Kevin H",
+            "Timmy",
+            "JingTang"
+          ],
+          "drivers": {
+            "Josie": {
+              "driver": "Josie",
+              "guid": "76561198056789142",
+              "carId": 0,
+              "car": "cr_touge_s2000",
+              "skin": "01_silverstone_metallic"
+            },
+            "Walnut": {
+              "driver": "Walnut",
+              "guid": "76561198141802891",
+              "carId": 8,
+              "car": "cr_touge_s2000",
+              "skin": "00_mugen"
+            },
+            "Chris": {
+              "driver": "Chris",
+              "guid": "76561198338286564",
+              "carId": 10,
+              "car": "cr_touge_s2000",
+              "skin": "04_monte_carlo_blue_pearl"
+            },
+            "James": {
+              "driver": "James",
+              "guid": "76561198354688139",
+              "carId": 7,
+              "car": "cr_touge_gti",
+              "skin": "Reflex Silver Metallic"
+            },
+            "Donald": {
+              "driver": "Donald",
+              "guid": "76561199196882805",
+              "carId": 22,
+              "car": "cr_touge_mx5",
+              "skin": "Marble White"
+            },
+            "Allan": {
+              "driver": "Allan",
+              "guid": "76561198038077208",
+              "carId": 5,
+              "car": "ms_mazda_mx5_nd",
+              "skin": "00_soul_red_metallic"
+            },
+            "Ben": {
+              "driver": "Ben",
+              "guid": "76561198011029696",
+              "carId": 2,
+              "car": "cr_touge_evo9",
+              "skin": "13_tananit_blue_metallic"
+            },
+            "Allen Q": {
+              "driver": "Allen Q",
+              "guid": "76561198081959601",
+              "carId": 6,
+              "car": "cr_touge_evo9",
+              "skin": "Sonic Grey Pearl"
+            },
+            "Kevin H": {
+              "driver": "Kevin H",
+              "guid": "76561198061030324",
+              "carId": 21,
+              "car": "cr_touge_gt500r34kit",
+              "skin": "KURE_556"
+            },
+            "Timmy": {
+              "driver": "Timmy",
+              "guid": "76561198031826856",
+              "carId": 11,
+              "car": "bkr_toyota_gr86_timeattack",
+              "skin": "ignition_red"
+            },
+            "JingTang": {
+              "driver": "JingTang",
+              "guid": "76561199212867652",
+              "carId": 26,
+              "car": "cr_touge_sti",
+              "skin": "Ice Silver Metallic"
+            },
+            "Colin": {
+              "driver": "Colin",
+              "guid": "76561197967093333",
+              "carId": 12,
+              "car": "cr_touge_mini",
+              "skin": "03_Chili Red_2"
+            },
+            "Bill": {
+              "driver": "Bill",
+              "guid": "76561197971324961",
+              "carId": 25,
+              "car": "cr_touge_996gt3",
+              "skin": "Biarritz White"
+            },
+            "Aditya": {
+              "driver": "Aditya",
+              "guid": "76561198123547304",
+              "carId": 29,
+              "car": "cr_touge_s2000",
+              "skin": "00_indy_yellow_pearl"
+            },
+            "DK": {
+              "driver": "DK",
+              "guid": "76561198806249253",
+              "carId": 13,
+              "car": "drm5_380rs",
+              "skin": "02_solid_red_solid"
+            },
+            "Gunz71": {
+              "driver": "Gunz71",
+              "guid": "76561198012270309",
+              "carId": 17,
+              "car": "cr_touge_sti",
+              "skin": "WR Blue Mica"
+            },
+            "Moses L": {
+              "driver": "Moses L",
+              "guid": "76561197961436096",
+              "carId": 24,
+              "car": "cr_touge_evo9",
+              "skin": "02_berlina_black"
+            },
+            "Heyzeus": {
+              "driver": "Heyzeus",
+              "guid": "76561198408731006",
+              "carId": 18,
+              "car": "cr_touge_fl5",
+              "skin": "generated-1"
+            }
+          },
+          "times": {
+            "Josie": {
+              "bestMs": 538080,
+              "laps": [
+                549076,
+                540514,
+                538080
+              ]
+            },
+            "DK": {
+              "bestMs": 566283,
+              "laps": [
+                566283
+              ]
+            },
+            "Chris": {
+              "bestMs": 550836,
+              "laps": [
+                580806,
+                550836
+              ]
+            },
+            "Walnut": {
+              "bestMs": 548084,
+              "laps": [
+                581312,
+                549947,
+                548084
+              ]
+            },
+            "Allan": {
+              "bestMs": 565183,
+              "laps": [
+                606460,
+                565183
+              ]
+            },
+            "Allen Q": {
+              "bestMs": 580593,
+              "laps": [
+                629063,
+                580593
+              ]
+            },
+            "Heyzeus": {
+              "bestMs": 556541,
+              "laps": [
+                633132,
+                556541
+              ]
+            },
+            "Donald": {
+              "bestMs": 563017,
+              "laps": [
+                650604,
+                563017
+              ]
+            },
+            "Timmy": {
+              "bestMs": 604867,
+              "laps": [
+                654339,
+                604867
+              ]
+            },
+            "Gunz71": {
+              "bestMs": 667839,
+              "laps": [
+                667839
+              ]
+            },
+            "Ben": {
+              "bestMs": 566912,
+              "laps": [
+                613058,
+                566912
+              ]
+            },
+            "Aditya": {
+              "bestMs": 705207,
+              "laps": [
+                705207
+              ]
+            },
+            "Bill": {
+              "bestMs": 701841,
+              "laps": [
+                701841
+              ]
+            },
+            "Moses L": {
+              "bestMs": 783183,
+              "laps": [
+                783183
+              ]
+            },
+            "Colin": {
+              "bestMs": 890595,
+              "laps": [
+                890595
+              ]
+            },
+            "James": {
+              "bestMs": 559709,
+              "laps": [
+                939147,
+                559709
+              ]
+            },
+            "Kevin H": {
+              "bestMs": 585691,
+              "laps": [
+                982442,
+                585691
+              ]
+            },
+            "JingTang": {
+              "bestMs": 735125,
+              "laps": [
+                735125
+              ]
+            }
+          }
+        }
+      },
+      "races": {
+        "1": {
+          "grid": [
+            "Josie",
+            "Walnut",
+            "Chris",
+            "James",
+            "Donald",
+            "Allan",
+            "Ben",
+            "Allen Q",
+            "Kevin H",
+            "Timmy",
+            "JingTang",
+            "DK",
+            "Heyzeus",
+            "Aditya",
+            "Colin",
+            "Gunz71",
+            "Bill",
+            "Moses L"
+          ],
+          "gridSource": "qualifying",
+          "gridConfidence": "high",
+          "gridScore": 0.689,
+          "drivers": {
+            "Josie": {
+              "driver": "Josie",
+              "guid": "76561198056789142",
+              "carId": 0,
+              "car": "cr_touge_s2000",
+              "skin": "01_silverstone_metallic"
+            },
+            "Walnut": {
+              "driver": "Walnut",
+              "guid": "76561198141802891",
+              "carId": 8,
+              "car": "cr_touge_s2000",
+              "skin": "00_mugen"
+            },
+            "Chris": {
+              "driver": "Chris",
+              "guid": "76561198338286564",
+              "carId": 10,
+              "car": "cr_touge_s2000",
+              "skin": "04_monte_carlo_blue_pearl"
+            },
+            "James": {
+              "driver": "James",
+              "guid": "76561198354688139",
+              "carId": 20,
+              "car": "ms_mazda_mx5_nd",
+              "skin": "Reflex Silver Metallic"
+            },
+            "Donald": {
+              "driver": "Donald",
+              "guid": "76561199196882805",
+              "carId": 22,
+              "car": "cr_touge_mx5",
+              "skin": "Marble White"
+            },
+            "Allan": {
+              "driver": "Allan",
+              "guid": "76561198038077208",
+              "carId": 5,
+              "car": "ms_mazda_mx5_nd",
+              "skin": "00_soul_red_metallic"
+            },
+            "Ben": {
+              "driver": "Ben",
+              "guid": "76561198011029696",
+              "carId": 2,
+              "car": "cr_touge_evo9",
+              "skin": "13_tananit_blue_metallic"
+            },
+            "Allen Q": {
+              "driver": "Allen Q",
+              "guid": "76561198081959601",
+              "carId": 6,
+              "car": "cr_touge_evo9",
+              "skin": "Sonic Grey Pearl"
+            },
+            "Kevin H": {
+              "driver": "Kevin H",
+              "guid": "76561198061030324",
+              "carId": 21,
+              "car": "cr_touge_gt500r34kit",
+              "skin": "KURE_556"
+            },
+            "Timmy": {
+              "driver": "Timmy",
+              "guid": "76561198031826856",
+              "carId": 11,
+              "car": "bkr_toyota_gr86_timeattack",
+              "skin": "ignition_red"
+            },
+            "JingTang": {
+              "driver": "JingTang",
+              "guid": "",
+              "carId": null,
+              "car": ""
+            },
+            "DK": {
+              "driver": "DK",
+              "guid": "76561198806249253",
+              "carId": 13,
+              "car": "drm5_380rs",
+              "skin": "02_solid_red_solid"
+            },
+            "Heyzeus": {
+              "driver": "Heyzeus",
+              "guid": "76561198408731006",
+              "carId": 18,
+              "car": "cr_touge_fl5",
+              "skin": "generated-1"
+            },
+            "Aditya": {
+              "driver": "Aditya",
+              "guid": "76561198123547304",
+              "carId": 29,
+              "car": "cr_touge_s2000",
+              "skin": "00_indy_yellow_pearl"
+            },
+            "Colin": {
+              "driver": "Colin",
+              "guid": "76561197967093333",
+              "carId": 12,
+              "car": "cr_touge_mini",
+              "skin": "03_Chili Red_2"
+            },
+            "Gunz71": {
+              "driver": "Gunz71",
+              "guid": "76561198012270309",
+              "carId": 17,
+              "car": "cr_touge_sti",
+              "skin": "WR Blue Mica"
+            },
+            "Bill": {
+              "driver": "Bill",
+              "guid": "76561197971324961",
+              "carId": 25,
+              "car": "cr_touge_996gt3",
+              "skin": "Biarritz White"
+            },
+            "Moses L": {
+              "driver": "Moses L",
+              "guid": "76561197961436096",
+              "carId": 24,
+              "car": "cr_touge_evo9",
+              "skin": "02_berlina_black"
+            }
+          },
+          "laps": {
+            "Josie": [
+              583178,
+              542302
+            ],
+            "Walnut": [
+              590397,
+              546844
+            ],
+            "Chris": [
+              588297,
+              554796
+            ],
+            "James": [
+              631662
+            ],
+            "Donald": [
+              600673,
+              561183
+            ],
+            "Allan": [
+              609341,
+              557201
+            ],
+            "Ben": [
+              626500,
+              561614
+            ],
+            "Allen Q": [
+              627775,
+              578161
+            ],
+            "Kevin H": [
+              637885,
+              578102
+            ],
+            "Timmy": [
+              645878,
+              621066
+            ],
+            "DK": [
+              600806,
+              657889
+            ],
+            "Heyzeus": [
+              611144,
+              555055
+            ],
+            "Aditya": [
+              656913,
+              606114
+            ],
+            "Colin": [
+              672487,
+              610399
+            ],
+            "Gunz71": [
+              688999,
+              623584
+            ],
+            "Bill": [
+              641075,
+              600190
+            ],
+            "Moses L": [
+              814796
+            ]
+          },
+          "sectors": {
+            "Josie": [
+              [
+                245273,
+                153779,
+                184126
+              ],
+              [
+                203349,
+                154107,
+                184846
+              ]
+            ],
+            "Walnut": [
+              [
+                246952,
+                155588,
+                187857
+              ],
+              [
+                205092,
+                154835,
+                186917
+              ]
+            ],
+            "Chris": [
+              [
+                245810,
+                155476,
+                187011
+              ],
+              [
+                203939,
+                155543,
+                195314
+              ]
+            ],
+            "James": [
+              [
+                278664,
+                164875,
+                188123
+              ]
+            ],
+            "Donald": [
+              [
+                250258,
+                158378,
+                192037
+              ],
+              [
+                211910,
+                159966,
+                189307
+              ]
+            ],
+            "Allan": [
+              [
+                257581,
+                159223,
+                192537
+              ],
+              [
+                207844,
+                158085,
+                191272
+              ]
+            ],
+            "Ben": [
+              [
+                269002,
+                162112,
+                195386
+              ],
+              [
+                210066,
+                159452,
+                192096
+              ]
+            ],
+            "Allen Q": [
+              [
+                264409,
+                165762,
+                197604
+              ],
+              [
+                216338,
+                165348,
+                196475
+              ]
+            ],
+            "Kevin H": [
+              [
+                267360,
+                171702,
+                198823
+              ],
+              [
+                216087,
+                166787,
+                195228
+              ]
+            ],
+            "Timmy": [
+              [
+                274831,
+                169286,
+                201761
+              ],
+              [
+                222991,
+                191218,
+                206857
+              ]
+            ],
+            "DK": [
+              [
+                250607,
+                159517,
+                190682
+              ],
+              [
+                296346,
+                160069,
+                201474
+              ]
+            ],
+            "Heyzeus": [
+              [
+                262602,
+                159655,
+                188887
+              ],
+              [
+                208092,
+                156383,
+                190580
+              ]
+            ],
+            "Aditya": [
+              [
+                276573,
+                178686,
+                201654
+              ],
+              [
+                219023,
+                178916,
+                208175
+              ]
+            ],
+            "Colin": [
+              [
+                282783,
+                180360,
+                209344
+              ],
+              [
+                214881,
+                170640,
+                224878
+              ]
+            ],
+            "Gunz71": [
+              [
+                283697,
+                192978,
+                212324
+              ],
+              [
+                248415,
+                169938,
+                205231
+              ]
+            ],
+            "Bill": [
+              [
+                276517,
+                163282,
+                201276
+              ],
+              [
+                214985,
+                173642,
+                211563
+              ]
+            ],
+            "Moses L": [
+              [
+                283985,
+                237087,
+                293724
+              ]
+            ]
+          },
+          "cuts": {
+            "Josie": [
+              0,
+              0
+            ],
+            "Walnut": [
+              0,
+              0
+            ],
+            "Chris": [
+              0,
+              0
+            ],
+            "James": [
+              0
+            ],
+            "Donald": [
+              0,
+              0
+            ],
+            "Allan": [
+              0,
+              0
+            ],
+            "Ben": [
+              0,
+              0
+            ],
+            "Allen Q": [
+              0,
+              0
+            ],
+            "Kevin H": [
+              0,
+              0
+            ],
+            "Timmy": [
+              0,
+              0
+            ],
+            "DK": [
+              0,
+              0
+            ],
+            "Heyzeus": [
+              0,
+              0
+            ],
+            "Aditya": [
+              0,
+              0
+            ],
+            "Colin": [
+              0,
+              0
+            ],
+            "Gunz71": [
+              0,
+              0
+            ],
+            "Bill": [
+              0,
+              0
+            ],
+            "Moses L": [
+              0
+            ]
+          },
+          "tyres": {
+            "Josie": [
+              "200TW",
+              "200TW"
+            ],
+            "Walnut": [
+              "200TW",
+              "200TW"
+            ],
+            "Chris": [
+              "200TW",
+              "200TW"
+            ],
+            "James": [
+              "200TW"
+            ],
+            "Donald": [
+              "200TW",
+              "200TW"
+            ],
+            "Allan": [
+              "200TW",
+              "200TW"
+            ],
+            "Ben": [
+              "200TW",
+              "200TW"
+            ],
+            "Allen Q": [
+              "200TW",
+              "200TW"
+            ],
+            "Kevin H": [
+              "200TW",
+              "200TW"
+            ],
+            "Timmy": [
+              "200TW",
+              "200TW"
+            ],
+            "DK": [
+              "200TW",
+              "200TW"
+            ],
+            "Heyzeus": [
+              "200TW",
+              "200TW"
+            ],
+            "Aditya": [
+              "200TW",
+              "200TW"
+            ],
+            "Colin": [
+              "200TW",
+              "200TW"
+            ],
+            "Gunz71": [
+              "200TW",
+              "200TW"
+            ],
+            "Bill": [
+              "200TW",
+              "200TW"
+            ],
+            "Moses L": [
+              "200TW"
+            ]
+          },
+          "positions": {
+            "Josie": [
+              1,
+              1
+            ],
+            "Walnut": [
+              3,
+              2
+            ],
+            "Chris": [
+              2,
+              3
+            ],
+            "James": [
+              10,
+              16
+            ],
+            "Donald": [
+              4,
+              4
+            ],
+            "Allan": [
+              6,
+              6
+            ],
+            "Ben": [
+              8,
+              7
+            ],
+            "Allen Q": [
+              9,
+              8
+            ],
+            "Kevin H": [
+              11,
+              9
+            ],
+            "Timmy": [
+              13,
+              13
+            ],
+            "DK": [
+              5,
+              11
+            ],
+            "Heyzeus": [
+              7,
+              5
+            ],
+            "Aditya": [
+              14,
+              12
+            ],
+            "Colin": [
+              15,
+              14
+            ],
+            "Gunz71": [
+              16,
+              15
+            ],
+            "Bill": [
+              12,
+              10
+            ],
+            "Moses L": [
+              17,
+              17
+            ]
+          },
+          "positionDetails": {
+            "Josie": [
+              {
+                "lap": 1,
+                "position": 1,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 1,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "Walnut": [
+              {
+                "lap": 1,
+                "position": 3,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 2,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "Chris": [
+              {
+                "lap": 1,
+                "position": 2,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 3,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "James": [
+              {
+                "lap": 1,
+                "position": 10,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 16,
+                "lapsCompleted": 1,
+                "status": "dnf_or_lapped"
+              }
+            ],
+            "Donald": [
+              {
+                "lap": 1,
+                "position": 4,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 4,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "Allan": [
+              {
+                "lap": 1,
+                "position": 6,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 6,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "Ben": [
+              {
+                "lap": 1,
+                "position": 8,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 7,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "Allen Q": [
+              {
+                "lap": 1,
+                "position": 9,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 8,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "Kevin H": [
+              {
+                "lap": 1,
+                "position": 11,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 9,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "Timmy": [
+              {
+                "lap": 1,
+                "position": 13,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 13,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "DK": [
+              {
+                "lap": 1,
+                "position": 5,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 11,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "Heyzeus": [
+              {
+                "lap": 1,
+                "position": 7,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 5,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "Aditya": [
+              {
+                "lap": 1,
+                "position": 14,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 12,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "Colin": [
+              {
+                "lap": 1,
+                "position": 15,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 14,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "Gunz71": [
+              {
+                "lap": 1,
+                "position": 16,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 15,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "Bill": [
+              {
+                "lap": 1,
+                "position": 12,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 10,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "Moses L": [
+              {
+                "lap": 1,
+                "position": 17,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 17,
+                "lapsCompleted": 1,
+                "status": "dnf_or_lapped"
+              }
+            ]
+          },
+          "positionChanges": {
+            "Josie": {
+              "gained": 0,
+              "lost": 0,
+              "net": 0
+            },
+            "Walnut": {
+              "gained": 1,
+              "lost": 1,
+              "net": 0
+            },
+            "Chris": {
+              "gained": 1,
+              "lost": 1,
+              "net": 0
+            },
+            "James": {
+              "gained": 0,
+              "lost": 12,
+              "net": -12
+            },
+            "Donald": {
+              "gained": 1,
+              "lost": 0,
+              "net": 1
+            },
+            "Allan": {
+              "gained": 0,
+              "lost": 0,
+              "net": 0
+            },
+            "Ben": {
+              "gained": 1,
+              "lost": 1,
+              "net": 0
+            },
+            "Allen Q": {
+              "gained": 1,
+              "lost": 1,
+              "net": 0
+            },
+            "Kevin H": {
+              "gained": 2,
+              "lost": 2,
+              "net": 0
+            },
+            "Timmy": {
+              "gained": 0,
+              "lost": 3,
+              "net": -3
+            },
+            "DK": {
+              "gained": 6,
+              "lost": 6,
+              "net": 0
+            },
+            "Heyzeus": {
+              "gained": 7,
+              "lost": 0,
+              "net": 7
+            },
+            "Aditya": {
+              "gained": 2,
+              "lost": 1,
+              "net": 1
+            },
+            "Colin": {
+              "gained": 1,
+              "lost": 1,
+              "net": 0
+            },
+            "Gunz71": {
+              "gained": 1,
+              "lost": 1,
+              "net": 0
+            },
+            "Bill": {
+              "gained": 6,
+              "lost": 0,
+              "net": 6
+            },
+            "Moses L": {
+              "gained": 0,
+              "lost": 0,
+              "net": 0
+            }
+          },
+          "overtakes": [
+            {
+              "lap": 1,
+              "driver": "Chris",
+              "passed": "Walnut",
+              "positionsGained": 1
+            },
+            {
+              "lap": 1,
+              "driver": "Donald",
+              "passed": "James",
+              "positionsGained": 1
+            },
+            {
+              "lap": 1,
+              "driver": "DK",
+              "passed": "Allan",
+              "positionsGained": 6
+            },
+            {
+              "lap": 1,
+              "driver": "DK",
+              "passed": "Ben",
+              "positionsGained": 6
+            },
+            {
+              "lap": 1,
+              "driver": "DK",
+              "passed": "Allen Q",
+              "positionsGained": 6
+            },
+            {
+              "lap": 1,
+              "driver": "DK",
+              "passed": "James",
+              "positionsGained": 6
+            },
+            {
+              "lap": 1,
+              "driver": "DK",
+              "passed": "Kevin H",
+              "positionsGained": 6
+            },
+            {
+              "lap": 1,
+              "driver": "DK",
+              "passed": "Timmy",
+              "positionsGained": 6
+            },
+            {
+              "lap": 1,
+              "driver": "Heyzeus",
+              "passed": "Ben",
+              "positionsGained": 5
+            },
+            {
+              "lap": 1,
+              "driver": "Heyzeus",
+              "passed": "Allen Q",
+              "positionsGained": 5
+            },
+            {
+              "lap": 1,
+              "driver": "Heyzeus",
+              "passed": "James",
+              "positionsGained": 5
+            },
+            {
+              "lap": 1,
+              "driver": "Heyzeus",
+              "passed": "Kevin H",
+              "positionsGained": 5
+            },
+            {
+              "lap": 1,
+              "driver": "Heyzeus",
+              "passed": "Timmy",
+              "positionsGained": 5
+            },
+            {
+              "lap": 1,
+              "driver": "Bill",
+              "passed": "Timmy",
+              "positionsGained": 4
+            },
+            {
+              "lap": 1,
+              "driver": "Bill",
+              "passed": "Aditya",
+              "positionsGained": 4
+            },
+            {
+              "lap": 1,
+              "driver": "Bill",
+              "passed": "Colin",
+              "positionsGained": 4
+            },
+            {
+              "lap": 1,
+              "driver": "Bill",
+              "passed": "Gunz71",
+              "positionsGained": 4
+            },
+            {
+              "lap": 2,
+              "driver": "Walnut",
+              "passed": "Chris",
+              "positionsGained": 1
+            },
+            {
+              "lap": 2,
+              "driver": "Heyzeus",
+              "passed": "Allan",
+              "positionsGained": 2
+            },
+            {
+              "lap": 2,
+              "driver": "Heyzeus",
+              "passed": "DK",
+              "positionsGained": 2
+            },
+            {
+              "lap": 2,
+              "driver": "Ben",
+              "passed": "DK",
+              "positionsGained": 1
+            },
+            {
+              "lap": 2,
+              "driver": "Allen Q",
+              "passed": "DK",
+              "positionsGained": 1
+            },
+            {
+              "lap": 2,
+              "driver": "Kevin H",
+              "passed": "DK",
+              "positionsGained": 2
+            },
+            {
+              "lap": 2,
+              "driver": "Bill",
+              "passed": "DK",
+              "positionsGained": 2
+            },
+            {
+              "lap": 2,
+              "driver": "Aditya",
+              "passed": "Timmy",
+              "positionsGained": 2
+            }
+          ],
+          "result": [
+            {
+              "driver": "Josie",
+              "driverKey": "Josie",
+              "guid": "76561198056789142",
+              "carId": 0,
+              "car": "cr_touge_s2000",
+              "position": 1,
+              "totalTimeMs": 1125522,
+              "bestLapMs": 542302,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Walnut",
+              "driverKey": "Walnut",
+              "guid": "76561198141802891",
+              "carId": 8,
+              "car": "cr_touge_s2000",
+              "position": 2,
+              "totalTimeMs": 1137305,
+              "bestLapMs": 546844,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Chris",
+              "driverKey": "Chris",
+              "guid": "76561198338286564",
+              "carId": 10,
+              "car": "cr_touge_s2000",
+              "position": 3,
+              "totalTimeMs": 1143105,
+              "bestLapMs": 554796,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Donald",
+              "driverKey": "Donald",
+              "guid": "76561199196882805",
+              "carId": 22,
+              "car": "cr_touge_mx5",
+              "position": 4,
+              "totalTimeMs": 1161885,
+              "bestLapMs": 561183,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Heyzeus",
+              "driverKey": "Heyzeus",
+              "guid": "76561198408731006",
+              "carId": 18,
+              "car": "cr_touge_fl5",
+              "position": 5,
+              "totalTimeMs": 1166189,
+              "bestLapMs": 555055,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Allan",
+              "driverKey": "Allan",
+              "guid": "76561198038077208",
+              "carId": 5,
+              "car": "ms_mazda_mx5_nd",
+              "position": 6,
+              "totalTimeMs": 1166536,
+              "bestLapMs": 557201,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Ben",
+              "driverKey": "Ben",
+              "guid": "76561198011029696",
+              "carId": 2,
+              "car": "cr_touge_evo9",
+              "position": 7,
+              "totalTimeMs": 1188115,
+              "bestLapMs": 561614,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Allen Q",
+              "driverKey": "Allen Q",
+              "guid": "76561198081959601",
+              "carId": 6,
+              "car": "cr_touge_evo9",
+              "position": 8,
+              "totalTimeMs": 1205930,
+              "bestLapMs": 578161,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Kevin H",
+              "driverKey": "Kevin H",
+              "guid": "76561198061030324",
+              "carId": 21,
+              "car": "cr_touge_gt500r34kit",
+              "position": 9,
+              "totalTimeMs": 1216021,
+              "bestLapMs": 578102,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "DK",
+              "driverKey": "DK",
+              "guid": "76561198806249253",
+              "carId": 13,
+              "car": "drm5_380rs",
+              "position": 10,
+              "totalTimeMs": 1258705,
+              "bestLapMs": 600806,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Aditya",
+              "driverKey": "Aditya",
+              "guid": "76561198123547304",
+              "carId": 29,
+              "car": "cr_touge_s2000",
+              "position": 11,
+              "totalTimeMs": 1263055,
+              "bestLapMs": 606114,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Timmy",
+              "driverKey": "Timmy",
+              "guid": "76561198031826856",
+              "carId": 11,
+              "car": "bkr_toyota_gr86_timeattack",
+              "position": 12,
+              "totalTimeMs": 1266964,
+              "bestLapMs": 621066,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Colin",
+              "driverKey": "Colin",
+              "guid": "76561197967093333",
+              "carId": 12,
+              "car": "cr_touge_mini",
+              "position": 13,
+              "totalTimeMs": 1282931,
+              "bestLapMs": 610399,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Gunz71",
+              "driverKey": "Gunz71",
+              "guid": "76561198012270309",
+              "carId": 17,
+              "car": "cr_touge_sti",
+              "position": 14,
+              "totalTimeMs": 1312598,
+              "bestLapMs": 623584,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Bill",
+              "driverKey": "Bill",
+              "guid": "76561197971324961",
+              "carId": 25,
+              "car": "cr_touge_996gt3",
+              "position": 15,
+              "totalTimeMs": 1397321,
+              "bestLapMs": 600190,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Moses L",
+              "driverKey": "Moses L",
+              "guid": "76561197961436096",
+              "carId": 24,
+              "car": "cr_touge_evo9",
+              "position": 16,
+              "totalTimeMs": 814816,
+              "bestLapMs": 814796,
+              "laps": 1,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "James",
+              "driverKey": "James",
+              "guid": "76561198354688139",
+              "carId": 20,
+              "car": "ms_mazda_mx5_nd",
+              "position": 17,
+              "totalTimeMs": 1222044,
+              "bestLapMs": 631662,
+              "laps": 1,
+              "ballast": 0,
+              "restrictor": 0
+            }
+          ],
+          "contacts": [
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "DK",
+              "driver2": "Bill",
+              "impactSpeed": 23.4,
+              "worldPosition": {
+                "x": 399.7,
+                "z": 1603.1
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Ben",
+              "driver2": "Donald",
+              "impactSpeed": 6.1,
+              "worldPosition": {
+                "x": -95.8,
+                "z": 2013.3
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Josie",
+              "driver2": "Chris",
+              "impactSpeed": 12.0,
+              "worldPosition": {
+                "x": -319.0,
+                "z": 2304.3
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "DK",
+              "driver2": "Colin",
+              "impactSpeed": 38.7,
+              "worldPosition": {
+                "x": -275.2,
+                "z": 2239.7
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Colin",
+              "driver2": "DK",
+              "impactSpeed": 0.9,
+              "worldPosition": {
+                "x": -248.7,
+                "z": 2212.6
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Walnut",
+              "driver2": "James",
+              "impactSpeed": 1.2,
+              "worldPosition": {
+                "x": -464.6,
+                "z": 2356.3
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Walnut",
+              "driver2": "James",
+              "impactSpeed": 1.2,
+              "worldPosition": {
+                "x": -622.2,
+                "z": 2486.7
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "DK",
+              "driver2": "Allan",
+              "impactSpeed": 9.0,
+              "worldPosition": {
+                "x": -1256.4,
+                "z": 2811.7
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Moses L",
+              "driver2": "Aditya",
+              "impactSpeed": 16.7,
+              "worldPosition": {
+                "x": -1350.3,
+                "z": 2849.0
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Bill",
+              "driver2": "Aditya",
+              "impactSpeed": 12.0,
+              "worldPosition": {
+                "x": -1352.6,
+                "z": 3290.7
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Heyzeus",
+              "driver2": "Allan",
+              "impactSpeed": 2.1,
+              "worldPosition": {
+                "x": 2398.9,
+                "z": -1504.9
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Josie",
+              "driver2": "Walnut",
+              "impactSpeed": 65.5,
+              "worldPosition": {
+                "x": -1202.2,
+                "z": 2982.6
+              }
+            }
+          ],
+          "pace": {
+            "Josie": {
+              "avgMs": 542302,
+              "medianMs": 542302,
+              "bestMs": 542302,
+              "lapsUsed": 1
+            },
+            "Walnut": {
+              "avgMs": 546844,
+              "medianMs": 546844,
+              "bestMs": 546844,
+              "lapsUsed": 1
+            },
+            "Chris": {
+              "avgMs": 554796,
+              "medianMs": 554796,
+              "bestMs": 554796,
+              "lapsUsed": 1
+            },
+            "Donald": {
+              "avgMs": 561183,
+              "medianMs": 561183,
+              "bestMs": 561183,
+              "lapsUsed": 1
+            },
+            "Allan": {
+              "avgMs": 557201,
+              "medianMs": 557201,
+              "bestMs": 557201,
+              "lapsUsed": 1
+            },
+            "Ben": {
+              "avgMs": 561614,
+              "medianMs": 561614,
+              "bestMs": 561614,
+              "lapsUsed": 1
+            },
+            "Allen Q": {
+              "avgMs": 578161,
+              "medianMs": 578161,
+              "bestMs": 578161,
+              "lapsUsed": 1
+            },
+            "Kevin H": {
+              "avgMs": 578102,
+              "medianMs": 578102,
+              "bestMs": 578102,
+              "lapsUsed": 1
+            },
+            "Timmy": {
+              "avgMs": 621066,
+              "medianMs": 621066,
+              "bestMs": 621066,
+              "lapsUsed": 1
+            },
+            "DK": {
+              "avgMs": 657889,
+              "medianMs": 657889,
+              "bestMs": 657889,
+              "lapsUsed": 1
+            },
+            "Heyzeus": {
+              "avgMs": 555055,
+              "medianMs": 555055,
+              "bestMs": 555055,
+              "lapsUsed": 1
+            },
+            "Aditya": {
+              "avgMs": 606114,
+              "medianMs": 606114,
+              "bestMs": 606114,
+              "lapsUsed": 1
+            },
+            "Colin": {
+              "avgMs": 610399,
+              "medianMs": 610399,
+              "bestMs": 610399,
+              "lapsUsed": 1
+            },
+            "Gunz71": {
+              "avgMs": 623584,
+              "medianMs": 623584,
+              "bestMs": 623584,
+              "lapsUsed": 1
+            },
+            "Bill": {
+              "avgMs": 600190,
+              "medianMs": 600190,
+              "bestMs": 600190,
+              "lapsUsed": 1
+            }
+          },
+          "qualVsRace": {
+            "Josie": {
+              "qualPosition": 1,
+              "finishPosition": 1,
+              "delta": 0
+            },
+            "Walnut": {
+              "qualPosition": 2,
+              "finishPosition": 2,
+              "delta": 0
+            },
+            "Chris": {
+              "qualPosition": 3,
+              "finishPosition": 3,
+              "delta": 0
+            },
+            "Donald": {
+              "qualPosition": 5,
+              "finishPosition": 4,
+              "delta": 1
+            },
+            "Allan": {
+              "qualPosition": 6,
+              "finishPosition": 6,
+              "delta": 0
+            },
+            "Ben": {
+              "qualPosition": 7,
+              "finishPosition": 7,
+              "delta": 0
+            },
+            "Allen Q": {
+              "qualPosition": 8,
+              "finishPosition": 8,
+              "delta": 0
+            },
+            "Kevin H": {
+              "qualPosition": 9,
+              "finishPosition": 9,
+              "delta": 0
+            },
+            "Timmy": {
+              "qualPosition": 10,
+              "finishPosition": 12,
+              "delta": -2
+            },
+            "James": {
+              "qualPosition": 4,
+              "finishPosition": 17,
+              "delta": -13
+            }
+          }
+        },
+        "2": {
+          "grid": [
+            "James",
+            "Moses L",
+            "Bill",
+            "Gunz71",
+            "Colin",
+            "Timmy",
+            "Aditya",
+            "DK",
+            "Kevin H",
+            "Allen Q",
+            "Ben",
+            "Allan",
+            "Heyzeus",
+            "Donald",
+            "Chris",
+            "Walnut",
+            "Josie",
+            "JingTang"
+          ],
+          "gridSource": "reversed-previous",
+          "gridConfidence": "medium",
+          "gridScore": -0.353,
+          "drivers": {
+            "James": {
+              "driver": "James",
+              "guid": "76561198354688139",
+              "carId": 20,
+              "car": "ms_mazda_mx5_nd",
+              "skin": "Reflex Silver Metallic"
+            },
+            "Moses L": {
+              "driver": "Moses L",
+              "guid": "76561197961436096",
+              "carId": 24,
+              "car": "cr_touge_evo9",
+              "skin": "02_berlina_black"
+            },
+            "Bill": {
+              "driver": "Bill",
+              "guid": "76561197971324961",
+              "carId": 25,
+              "car": "cr_touge_996gt3",
+              "skin": "Biarritz White"
+            },
+            "Gunz71": {
+              "driver": "Gunz71",
+              "guid": "76561198012270309",
+              "carId": 17,
+              "car": "cr_touge_sti",
+              "skin": "WR Blue Mica"
+            },
+            "Colin": {
+              "driver": "Colin",
+              "guid": "76561197967093333",
+              "carId": 12,
+              "car": "cr_touge_mini",
+              "skin": "03_Chili Red_2"
+            },
+            "Timmy": {
+              "driver": "Timmy",
+              "guid": "76561198031826856",
+              "carId": 11,
+              "car": "bkr_toyota_gr86_timeattack",
+              "skin": "ignition_red"
+            },
+            "Aditya": {
+              "driver": "Aditya",
+              "guid": "76561198123547304",
+              "carId": 29,
+              "car": "cr_touge_s2000",
+              "skin": "00_indy_yellow_pearl"
+            },
+            "DK": {
+              "driver": "DK",
+              "guid": "76561198806249253",
+              "carId": 13,
+              "car": "drm5_380rs",
+              "skin": "02_solid_red_solid"
+            },
+            "Kevin H": {
+              "driver": "Kevin H",
+              "guid": "76561198061030324",
+              "carId": 21,
+              "car": "cr_touge_gt500r34kit",
+              "skin": "KURE_556"
+            },
+            "Allen Q": {
+              "driver": "Allen Q",
+              "guid": "76561198081959601",
+              "carId": 6,
+              "car": "cr_touge_evo9",
+              "skin": "Sonic Grey Pearl"
+            },
+            "Ben": {
+              "driver": "Ben",
+              "guid": "76561198011029696",
+              "carId": 2,
+              "car": "cr_touge_evo9",
+              "skin": "13_tananit_blue_metallic"
+            },
+            "Allan": {
+              "driver": "Allan",
+              "guid": "76561198038077208",
+              "carId": 5,
+              "car": "ms_mazda_mx5_nd",
+              "skin": "00_soul_red_metallic"
+            },
+            "Heyzeus": {
+              "driver": "Heyzeus",
+              "guid": "76561198408731006",
+              "carId": 18,
+              "car": "cr_touge_fl5",
+              "skin": "generated-1"
+            },
+            "Donald": {
+              "driver": "Donald",
+              "guid": "76561199196882805",
+              "carId": 22,
+              "car": "cr_touge_mx5",
+              "skin": "Marble White"
+            },
+            "Chris": {
+              "driver": "Chris",
+              "guid": "76561198338286564",
+              "carId": 10,
+              "car": "cr_touge_s2000",
+              "skin": "04_monte_carlo_blue_pearl"
+            },
+            "Walnut": {
+              "driver": "Walnut",
+              "guid": "76561198141802891",
+              "carId": 8,
+              "car": "cr_touge_s2000",
+              "skin": "00_mugen"
+            },
+            "Josie": {
+              "driver": "Josie",
+              "guid": "76561198056789142",
+              "carId": 0,
+              "car": "cr_touge_s2000",
+              "skin": "01_silverstone_metallic"
+            },
+            "JingTang": {
+              "driver": "JingTang",
+              "guid": "76561199212867652",
+              "carId": 26,
+              "car": "cr_touge_sti",
+              "skin": "Ice Silver Metallic"
+            }
+          },
+          "laps": {
+            "James": [
+              589134,
+              551803
+            ],
+            "Moses L": [
+              694729
+            ],
+            "Bill": [
+              645712
+            ],
+            "Gunz71": [
+              631358,
+              626313
+            ],
+            "Colin": [
+              642567,
+              592182
+            ],
+            "Timmy": [
+              662455,
+              589128
+            ],
+            "Aditya": [
+              676162
+            ],
+            "DK": [
+              595973,
+              556940
+            ],
+            "Kevin H": [
+              635093,
+              585191
+            ],
+            "Allen Q": [
+              629825,
+              583599
+            ],
+            "Ben": [
+              647775,
+              588163
+            ],
+            "Allan": [
+              632185,
+              578107
+            ],
+            "Heyzeus": [
+              627382,
+              556853
+            ],
+            "Donald": [
+              606938,
+              564514
+            ],
+            "Chris": [
+              595360,
+              546476
+            ],
+            "Walnut": [
+              620924,
+              550703
+            ],
+            "Josie": [
+              609138,
+              548559
+            ],
+            "JingTang": [
+              641200,
+              606880
+            ]
+          },
+          "sectors": {
+            "James": [
+              [
+                244164,
+                156330,
+                188640
+              ],
+              [
+                204912,
+                154115,
+                192776
+              ]
+            ],
+            "Moses L": [
+              [
+                297609,
+                183554,
+                213566
+              ]
+            ],
+            "Bill": [
+              [
+                277481,
+                163508,
+                204723
+              ]
+            ],
+            "Gunz71": [
+              [
+                264635,
+                167464,
+                199259
+              ],
+              [
+                219769,
+                174366,
+                232178
+              ]
+            ],
+            "Colin": [
+              [
+                264809,
+                170173,
+                207585
+              ],
+              [
+                214928,
+                171864,
+                205390
+              ]
+            ],
+            "Timmy": [
+              [
+                291966,
+                168286,
+                202203
+              ],
+              [
+                219326,
+                167599,
+                202203
+              ]
+            ],
+            "Aditya": [
+              [
+                279149,
+                178668,
+                218345
+              ]
+            ],
+            "DK": [
+              [
+                246450,
+                159785,
+                189738
+              ],
+              [
+                204681,
+                158170,
+                194089
+              ]
+            ],
+            "Kevin H": [
+              [
+                262520,
+                174119,
+                198454
+              ],
+              [
+                216453,
+                172273,
+                196465
+              ]
+            ],
+            "Allen Q": [
+              [
+                254697,
+                164020,
+                211108
+              ],
+              [
+                222505,
+                164218,
+                196876
+              ]
+            ],
+            "Ben": [
+              [
+                255753,
+                165258,
+                226764
+              ],
+              [
+                211427,
+                166640,
+                210096
+              ]
+            ],
+            "Allan": [
+              [
+                266438,
+                169236,
+                196511
+              ],
+              [
+                220802,
+                164665,
+                192640
+              ]
+            ],
+            "Heyzeus": [
+              [
+                267890,
+                164826,
+                194666
+              ],
+              [
+                209777,
+                157748,
+                189328
+              ]
+            ],
+            "Donald": [
+              [
+                257644,
+                159926,
+                189368
+              ],
+              [
+                209810,
+                161398,
+                193306
+              ]
+            ],
+            "Chris": [
+              [
+                248860,
+                158116,
+                188384
+              ],
+              [
+                203860,
+                155444,
+                187172
+              ]
+            ],
+            "Walnut": [
+              [
+                258387,
+                160973,
+                201564
+              ],
+              [
+                205796,
+                154557,
+                190350
+              ]
+            ],
+            "Josie": [
+              [
+                265252,
+                157761,
+                186125
+              ],
+              [
+                209474,
+                155529,
+                183556
+              ]
+            ],
+            "JingTang": [
+              [
+                265652,
+                175672,
+                199876
+              ],
+              [
+                220267,
+                174888,
+                211725
+              ]
+            ]
+          },
+          "cuts": {
+            "James": [
+              0,
+              0
+            ],
+            "Moses L": [
+              0
+            ],
+            "Bill": [
+              0
+            ],
+            "Gunz71": [
+              0,
+              0
+            ],
+            "Colin": [
+              0,
+              0
+            ],
+            "Timmy": [
+              0,
+              0
+            ],
+            "Aditya": [
+              0
+            ],
+            "DK": [
+              0,
+              0
+            ],
+            "Kevin H": [
+              0,
+              0
+            ],
+            "Allen Q": [
+              0,
+              0
+            ],
+            "Ben": [
+              0,
+              0
+            ],
+            "Allan": [
+              0,
+              0
+            ],
+            "Heyzeus": [
+              0,
+              0
+            ],
+            "Donald": [
+              0,
+              0
+            ],
+            "Chris": [
+              0,
+              0
+            ],
+            "Walnut": [
+              0,
+              0
+            ],
+            "Josie": [
+              0,
+              0
+            ],
+            "JingTang": [
+              0,
+              0
+            ]
+          },
+          "tyres": {
+            "James": [
+              "200TW",
+              "200TW"
+            ],
+            "Moses L": [
+              "200TW"
+            ],
+            "Bill": [
+              "200TW"
+            ],
+            "Gunz71": [
+              "200TW",
+              "200TW"
+            ],
+            "Colin": [
+              "200TW",
+              "200TW"
+            ],
+            "Timmy": [
+              "200TW",
+              "200TW"
+            ],
+            "Aditya": [
+              "200TW"
+            ],
+            "DK": [
+              "200TW",
+              "200TW"
+            ],
+            "Kevin H": [
+              "200TW",
+              "200TW"
+            ],
+            "Allen Q": [
+              "200TW",
+              "200TW"
+            ],
+            "Ben": [
+              "200TW",
+              "200TW"
+            ],
+            "Allan": [
+              "200TW",
+              "200TW"
+            ],
+            "Heyzeus": [
+              "200TW",
+              "200TW"
+            ],
+            "Donald": [
+              "200TW",
+              "200TW"
+            ],
+            "Chris": [
+              "200TW",
+              "200TW"
+            ],
+            "Walnut": [
+              "200TW",
+              "200TW"
+            ],
+            "Josie": [
+              "200TW",
+              "200TW"
+            ],
+            "JingTang": [
+              "200TW",
+              "200TW"
+            ]
+          },
+          "positions": {
+            "James": [
+              1,
+              1
+            ],
+            "Moses L": [
+              18,
+              18
+            ],
+            "Bill": [
+              14,
+              16
+            ],
+            "Gunz71": [
+              9,
+              15
+            ],
+            "Colin": [
+              13,
+              11
+            ],
+            "Timmy": [
+              16,
+              14
+            ],
+            "Aditya": [
+              17,
+              17
+            ],
+            "DK": [
+              3,
+              3
+            ],
+            "Kevin H": [
+              11,
+              10
+            ],
+            "Allen Q": [
+              8,
+              9
+            ],
+            "Ben": [
+              15,
+              12
+            ],
+            "Allan": [
+              10,
+              8
+            ],
+            "Heyzeus": [
+              7,
+              7
+            ],
+            "Donald": [
+              4,
+              5
+            ],
+            "Chris": [
+              2,
+              2
+            ],
+            "Walnut": [
+              6,
+              6
+            ],
+            "Josie": [
+              5,
+              4
+            ],
+            "JingTang": [
+              12,
+              13
+            ]
+          },
+          "positionDetails": {
+            "James": [
+              {
+                "lap": 1,
+                "position": 1,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 1,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "Moses L": [
+              {
+                "lap": 1,
+                "position": 18,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 18,
+                "lapsCompleted": 1,
+                "status": "dnf_or_lapped"
+              }
+            ],
+            "Bill": [
+              {
+                "lap": 1,
+                "position": 14,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 16,
+                "lapsCompleted": 1,
+                "status": "dnf_or_lapped"
+              }
+            ],
+            "Gunz71": [
+              {
+                "lap": 1,
+                "position": 9,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 15,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "Colin": [
+              {
+                "lap": 1,
+                "position": 13,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 11,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "Timmy": [
+              {
+                "lap": 1,
+                "position": 16,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 14,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "Aditya": [
+              {
+                "lap": 1,
+                "position": 17,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 17,
+                "lapsCompleted": 1,
+                "status": "dnf_or_lapped"
+              }
+            ],
+            "DK": [
+              {
+                "lap": 1,
+                "position": 3,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 3,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "Kevin H": [
+              {
+                "lap": 1,
+                "position": 11,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 10,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "Allen Q": [
+              {
+                "lap": 1,
+                "position": 8,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 9,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "Ben": [
+              {
+                "lap": 1,
+                "position": 15,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 12,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "Allan": [
+              {
+                "lap": 1,
+                "position": 10,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 8,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "Heyzeus": [
+              {
+                "lap": 1,
+                "position": 7,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 7,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "Donald": [
+              {
+                "lap": 1,
+                "position": 4,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 5,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "Chris": [
+              {
+                "lap": 1,
+                "position": 2,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 2,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "Walnut": [
+              {
+                "lap": 1,
+                "position": 6,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 6,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "Josie": [
+              {
+                "lap": 1,
+                "position": 5,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 4,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ],
+            "JingTang": [
+              {
+                "lap": 1,
+                "position": 12,
+                "lapsCompleted": 1,
+                "status": "classified"
+              },
+              {
+                "lap": 2,
+                "position": 13,
+                "lapsCompleted": 2,
+                "status": "classified"
+              }
+            ]
+          },
+          "positionChanges": {
+            "James": {
+              "gained": 0,
+              "lost": 0,
+              "net": 0
+            },
+            "Moses L": {
+              "gained": 0,
+              "lost": 16,
+              "net": -16
+            },
+            "Bill": {
+              "gained": 0,
+              "lost": 13,
+              "net": -13
+            },
+            "Gunz71": {
+              "gained": 0,
+              "lost": 11,
+              "net": -11
+            },
+            "Colin": {
+              "gained": 2,
+              "lost": 8,
+              "net": -6
+            },
+            "Timmy": {
+              "gained": 2,
+              "lost": 10,
+              "net": -8
+            },
+            "Aditya": {
+              "gained": 0,
+              "lost": 10,
+              "net": -10
+            },
+            "DK": {
+              "gained": 5,
+              "lost": 0,
+              "net": 5
+            },
+            "Kevin H": {
+              "gained": 1,
+              "lost": 2,
+              "net": -1
+            },
+            "Allen Q": {
+              "gained": 2,
+              "lost": 1,
+              "net": 1
+            },
+            "Ben": {
+              "gained": 3,
+              "lost": 4,
+              "net": -1
+            },
+            "Allan": {
+              "gained": 4,
+              "lost": 0,
+              "net": 4
+            },
+            "Heyzeus": {
+              "gained": 6,
+              "lost": 0,
+              "net": 6
+            },
+            "Donald": {
+              "gained": 10,
+              "lost": 1,
+              "net": 9
+            },
+            "Chris": {
+              "gained": 13,
+              "lost": 0,
+              "net": 13
+            },
+            "Walnut": {
+              "gained": 10,
+              "lost": 0,
+              "net": 10
+            },
+            "Josie": {
+              "gained": 13,
+              "lost": 0,
+              "net": 13
+            },
+            "JingTang": {
+              "gained": 6,
+              "lost": 1,
+              "net": 5
+            }
+          },
+          "overtakes": [
+            {
+              "lap": 1,
+              "driver": "Chris",
+              "passed": "DK",
+              "positionsGained": 13
+            },
+            {
+              "lap": 1,
+              "driver": "Chris",
+              "passed": "Donald",
+              "positionsGained": 13
+            },
+            {
+              "lap": 1,
+              "driver": "Chris",
+              "passed": "Heyzeus",
+              "positionsGained": 13
+            },
+            {
+              "lap": 1,
+              "driver": "Chris",
+              "passed": "Allen Q",
+              "positionsGained": 13
+            },
+            {
+              "lap": 1,
+              "driver": "Chris",
+              "passed": "Gunz71",
+              "positionsGained": 13
+            },
+            {
+              "lap": 1,
+              "driver": "Chris",
+              "passed": "Allan",
+              "positionsGained": 13
+            },
+            {
+              "lap": 1,
+              "driver": "Chris",
+              "passed": "Kevin H",
+              "positionsGained": 13
+            },
+            {
+              "lap": 1,
+              "driver": "Chris",
+              "passed": "Colin",
+              "positionsGained": 13
+            },
+            {
+              "lap": 1,
+              "driver": "Chris",
+              "passed": "Bill",
+              "positionsGained": 13
+            },
+            {
+              "lap": 1,
+              "driver": "Chris",
+              "passed": "Ben",
+              "positionsGained": 13
+            },
+            {
+              "lap": 1,
+              "driver": "Chris",
+              "passed": "Timmy",
+              "positionsGained": 13
+            },
+            {
+              "lap": 1,
+              "driver": "Chris",
+              "passed": "Aditya",
+              "positionsGained": 13
+            },
+            {
+              "lap": 1,
+              "driver": "Chris",
+              "passed": "Moses L",
+              "positionsGained": 13
+            },
+            {
+              "lap": 1,
+              "driver": "DK",
+              "passed": "Gunz71",
+              "positionsGained": 5
+            },
+            {
+              "lap": 1,
+              "driver": "DK",
+              "passed": "Colin",
+              "positionsGained": 5
+            },
+            {
+              "lap": 1,
+              "driver": "DK",
+              "passed": "Bill",
+              "positionsGained": 5
+            },
+            {
+              "lap": 1,
+              "driver": "DK",
+              "passed": "Timmy",
+              "positionsGained": 5
+            },
+            {
+              "lap": 1,
+              "driver": "DK",
+              "passed": "Aditya",
+              "positionsGained": 5
+            },
+            {
+              "lap": 1,
+              "driver": "DK",
+              "passed": "Moses L",
+              "positionsGained": 5
+            },
+            {
+              "lap": 1,
+              "driver": "Donald",
+              "passed": "Heyzeus",
+              "positionsGained": 10
+            },
+            {
+              "lap": 1,
+              "driver": "Donald",
+              "passed": "Allen Q",
+              "positionsGained": 10
+            },
+            {
+              "lap": 1,
+              "driver": "Donald",
+              "passed": "Gunz71",
+              "positionsGained": 10
+            },
+            {
+              "lap": 1,
+              "driver": "Donald",
+              "passed": "Allan",
+              "positionsGained": 10
+            },
+            {
+              "lap": 1,
+              "driver": "Donald",
+              "passed": "Kevin H",
+              "positionsGained": 10
+            },
+            {
+              "lap": 1,
+              "driver": "Donald",
+              "passed": "Colin",
+              "positionsGained": 10
+            },
+            {
+              "lap": 1,
+              "driver": "Donald",
+              "passed": "Bill",
+              "positionsGained": 10
+            },
+            {
+              "lap": 1,
+              "driver": "Donald",
+              "passed": "Ben",
+              "positionsGained": 10
+            },
+            {
+              "lap": 1,
+              "driver": "Donald",
+              "passed": "Timmy",
+              "positionsGained": 10
+            },
+            {
+              "lap": 1,
+              "driver": "Donald",
+              "passed": "Aditya",
+              "positionsGained": 10
+            },
+            {
+              "lap": 1,
+              "driver": "Donald",
+              "passed": "Moses L",
+              "positionsGained": 10
+            },
+            {
+              "lap": 1,
+              "driver": "Josie",
+              "passed": "Walnut",
+              "positionsGained": 12
+            },
+            {
+              "lap": 1,
+              "driver": "Josie",
+              "passed": "Heyzeus",
+              "positionsGained": 12
+            },
+            {
+              "lap": 1,
+              "driver": "Josie",
+              "passed": "Allen Q",
+              "positionsGained": 12
+            },
+            {
+              "lap": 1,
+              "driver": "Josie",
+              "passed": "Gunz71",
+              "positionsGained": 12
+            },
+            {
+              "lap": 1,
+              "driver": "Josie",
+              "passed": "Allan",
+              "positionsGained": 12
+            },
+            {
+              "lap": 1,
+              "driver": "Josie",
+              "passed": "Kevin H",
+              "positionsGained": 12
+            },
+            {
+              "lap": 1,
+              "driver": "Josie",
+              "passed": "Colin",
+              "positionsGained": 12
+            },
+            {
+              "lap": 1,
+              "driver": "Josie",
+              "passed": "Bill",
+              "positionsGained": 12
+            },
+            {
+              "lap": 1,
+              "driver": "Josie",
+              "passed": "Ben",
+              "positionsGained": 12
+            },
+            {
+              "lap": 1,
+              "driver": "Josie",
+              "passed": "Timmy",
+              "positionsGained": 12
+            },
+            {
+              "lap": 1,
+              "driver": "Josie",
+              "passed": "Aditya",
+              "positionsGained": 12
+            },
+            {
+              "lap": 1,
+              "driver": "Josie",
+              "passed": "Moses L",
+              "positionsGained": 12
+            },
+            {
+              "lap": 1,
+              "driver": "Walnut",
+              "passed": "Heyzeus",
+              "positionsGained": 10
+            },
+            {
+              "lap": 1,
+              "driver": "Walnut",
+              "passed": "Allen Q",
+              "positionsGained": 10
+            },
+            {
+              "lap": 1,
+              "driver": "Walnut",
+              "passed": "Gunz71",
+              "positionsGained": 10
+            },
+            {
+              "lap": 1,
+              "driver": "Walnut",
+              "passed": "Allan",
+              "positionsGained": 10
+            },
+            {
+              "lap": 1,
+              "driver": "Walnut",
+              "passed": "Kevin H",
+              "positionsGained": 10
+            },
+            {
+              "lap": 1,
+              "driver": "Walnut",
+              "passed": "Colin",
+              "positionsGained": 10
+            },
+            {
+              "lap": 1,
+              "driver": "Walnut",
+              "passed": "Bill",
+              "positionsGained": 10
+            },
+            {
+              "lap": 1,
+              "driver": "Walnut",
+              "passed": "Ben",
+              "positionsGained": 10
+            },
+            {
+              "lap": 1,
+              "driver": "Walnut",
+              "passed": "Timmy",
+              "positionsGained": 10
+            },
+            {
+              "lap": 1,
+              "driver": "Walnut",
+              "passed": "Aditya",
+              "positionsGained": 10
+            },
+            {
+              "lap": 1,
+              "driver": "Walnut",
+              "passed": "Moses L",
+              "positionsGained": 10
+            },
+            {
+              "lap": 1,
+              "driver": "Heyzeus",
+              "passed": "Allen Q",
+              "positionsGained": 6
+            },
+            {
+              "lap": 1,
+              "driver": "Heyzeus",
+              "passed": "Gunz71",
+              "positionsGained": 6
+            },
+            {
+              "lap": 1,
+              "driver": "Heyzeus",
+              "passed": "Allan",
+              "positionsGained": 6
+            },
+            {
+              "lap": 1,
+              "driver": "Heyzeus",
+              "passed": "Kevin H",
+              "positionsGained": 6
+            },
+            {
+              "lap": 1,
+              "driver": "Heyzeus",
+              "passed": "Colin",
+              "positionsGained": 6
+            },
+            {
+              "lap": 1,
+              "driver": "Heyzeus",
+              "passed": "Bill",
+              "positionsGained": 6
+            },
+            {
+              "lap": 1,
+              "driver": "Heyzeus",
+              "passed": "Ben",
+              "positionsGained": 6
+            },
+            {
+              "lap": 1,
+              "driver": "Heyzeus",
+              "passed": "Timmy",
+              "positionsGained": 6
+            },
+            {
+              "lap": 1,
+              "driver": "Heyzeus",
+              "passed": "Aditya",
+              "positionsGained": 6
+            },
+            {
+              "lap": 1,
+              "driver": "Heyzeus",
+              "passed": "Moses L",
+              "positionsGained": 6
+            },
+            {
+              "lap": 1,
+              "driver": "Allen Q",
+              "passed": "Gunz71",
+              "positionsGained": 2
+            },
+            {
+              "lap": 1,
+              "driver": "Allen Q",
+              "passed": "Kevin H",
+              "positionsGained": 2
+            },
+            {
+              "lap": 1,
+              "driver": "Allen Q",
+              "passed": "Colin",
+              "positionsGained": 2
+            },
+            {
+              "lap": 1,
+              "driver": "Allen Q",
+              "passed": "Bill",
+              "positionsGained": 2
+            },
+            {
+              "lap": 1,
+              "driver": "Allen Q",
+              "passed": "Timmy",
+              "positionsGained": 2
+            },
+            {
+              "lap": 1,
+              "driver": "Allen Q",
+              "passed": "Aditya",
+              "positionsGained": 2
+            },
+            {
+              "lap": 1,
+              "driver": "Allen Q",
+              "passed": "Moses L",
+              "positionsGained": 2
+            },
+            {
+              "lap": 1,
+              "driver": "Allan",
+              "passed": "Kevin H",
+              "positionsGained": 2
+            },
+            {
+              "lap": 1,
+              "driver": "Allan",
+              "passed": "Colin",
+              "positionsGained": 2
+            },
+            {
+              "lap": 1,
+              "driver": "Allan",
+              "passed": "Bill",
+              "positionsGained": 2
+            },
+            {
+              "lap": 1,
+              "driver": "Allan",
+              "passed": "Ben",
+              "positionsGained": 2
+            },
+            {
+              "lap": 1,
+              "driver": "Allan",
+              "passed": "Timmy",
+              "positionsGained": 2
+            },
+            {
+              "lap": 1,
+              "driver": "Allan",
+              "passed": "Aditya",
+              "positionsGained": 2
+            },
+            {
+              "lap": 1,
+              "driver": "Allan",
+              "passed": "Moses L",
+              "positionsGained": 2
+            },
+            {
+              "lap": 1,
+              "driver": "JingTang",
+              "passed": "Colin",
+              "positionsGained": 6
+            },
+            {
+              "lap": 1,
+              "driver": "JingTang",
+              "passed": "Bill",
+              "positionsGained": 6
+            },
+            {
+              "lap": 1,
+              "driver": "JingTang",
+              "passed": "Ben",
+              "positionsGained": 6
+            },
+            {
+              "lap": 1,
+              "driver": "JingTang",
+              "passed": "Timmy",
+              "positionsGained": 6
+            },
+            {
+              "lap": 1,
+              "driver": "JingTang",
+              "passed": "Aditya",
+              "positionsGained": 6
+            },
+            {
+              "lap": 1,
+              "driver": "JingTang",
+              "passed": "Moses L",
+              "positionsGained": 6
+            },
+            {
+              "lap": 2,
+              "driver": "Josie",
+              "passed": "Donald",
+              "positionsGained": 1
+            },
+            {
+              "lap": 2,
+              "driver": "Allan",
+              "passed": "Allen Q",
+              "positionsGained": 2
+            },
+            {
+              "lap": 2,
+              "driver": "Allan",
+              "passed": "Gunz71",
+              "positionsGained": 2
+            },
+            {
+              "lap": 2,
+              "driver": "Kevin H",
+              "passed": "Gunz71",
+              "positionsGained": 1
+            },
+            {
+              "lap": 2,
+              "driver": "Colin",
+              "passed": "JingTang",
+              "positionsGained": 2
+            },
+            {
+              "lap": 2,
+              "driver": "Colin",
+              "passed": "Gunz71",
+              "positionsGained": 2
+            },
+            {
+              "lap": 2,
+              "driver": "Ben",
+              "passed": "JingTang",
+              "positionsGained": 3
+            },
+            {
+              "lap": 2,
+              "driver": "Ben",
+              "passed": "Gunz71",
+              "positionsGained": 3
+            },
+            {
+              "lap": 2,
+              "driver": "Timmy",
+              "passed": "Gunz71",
+              "positionsGained": 2
+            }
+          ],
+          "result": [
+            {
+              "driver": "James",
+              "driverKey": "James",
+              "guid": "76561198354688139",
+              "carId": 20,
+              "car": "ms_mazda_mx5_nd",
+              "position": 1,
+              "totalTimeMs": 1140943,
+              "bestLapMs": 551803,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Chris",
+              "driverKey": "Chris",
+              "guid": "76561198338286564",
+              "carId": 10,
+              "car": "cr_touge_s2000",
+              "position": 2,
+              "totalTimeMs": 1141848,
+              "bestLapMs": 546476,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "DK",
+              "driverKey": "DK",
+              "guid": "76561198806249253",
+              "carId": 13,
+              "car": "drm5_380rs",
+              "position": 3,
+              "totalTimeMs": 1152913,
+              "bestLapMs": 556940,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Josie",
+              "driverKey": "Josie",
+              "guid": "76561198056789142",
+              "carId": 0,
+              "car": "cr_touge_s2000",
+              "position": 4,
+              "totalTimeMs": 1157712,
+              "bestLapMs": 548559,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Donald",
+              "driverKey": "Donald",
+              "guid": "76561199196882805",
+              "carId": 22,
+              "car": "cr_touge_mx5",
+              "position": 5,
+              "totalTimeMs": 1171465,
+              "bestLapMs": 564514,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Walnut",
+              "driverKey": "Walnut",
+              "guid": "76561198141802891",
+              "carId": 8,
+              "car": "cr_touge_s2000",
+              "position": 6,
+              "totalTimeMs": 1171696,
+              "bestLapMs": 550703,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Heyzeus",
+              "driverKey": "Heyzeus",
+              "guid": "76561198408731006",
+              "carId": 18,
+              "car": "cr_touge_fl5",
+              "position": 7,
+              "totalTimeMs": 1184223,
+              "bestLapMs": 556853,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Allan",
+              "driverKey": "Allan",
+              "guid": "76561198038077208",
+              "carId": 5,
+              "car": "ms_mazda_mx5_nd",
+              "position": 8,
+              "totalTimeMs": 1210304,
+              "bestLapMs": 578107,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Allen Q",
+              "driverKey": "Allen Q",
+              "guid": "76561198081959601",
+              "carId": 6,
+              "car": "cr_touge_evo9",
+              "position": 9,
+              "totalTimeMs": 1213424,
+              "bestLapMs": 583599,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Kevin H",
+              "driverKey": "Kevin H",
+              "guid": "76561198061030324",
+              "carId": 21,
+              "car": "cr_touge_gt500r34kit",
+              "position": 10,
+              "totalTimeMs": 1220300,
+              "bestLapMs": 585191,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Colin",
+              "driverKey": "Colin",
+              "guid": "76561197967093333",
+              "carId": 12,
+              "car": "cr_touge_mini",
+              "position": 11,
+              "totalTimeMs": 1234805,
+              "bestLapMs": 592182,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Ben",
+              "driverKey": "Ben",
+              "guid": "76561198011029696",
+              "carId": 2,
+              "car": "cr_touge_evo9",
+              "position": 12,
+              "totalTimeMs": 1235949,
+              "bestLapMs": 588163,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "JingTang",
+              "driverKey": "JingTang",
+              "guid": "76561199212867652",
+              "carId": 26,
+              "car": "cr_touge_sti",
+              "position": 13,
+              "totalTimeMs": 1248085,
+              "bestLapMs": 606880,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Timmy",
+              "driverKey": "Timmy",
+              "guid": "76561198031826856",
+              "carId": 11,
+              "car": "bkr_toyota_gr86_timeattack",
+              "position": 14,
+              "totalTimeMs": 1251608,
+              "bestLapMs": 589128,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Gunz71",
+              "driverKey": "Gunz71",
+              "guid": "76561198012270309",
+              "carId": 17,
+              "car": "cr_touge_sti",
+              "position": 15,
+              "totalTimeMs": 1257688,
+              "bestLapMs": 626313,
+              "laps": 2,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Bill",
+              "driverKey": "Bill",
+              "guid": "76561197971324961",
+              "carId": 25,
+              "car": "cr_touge_996gt3",
+              "position": 16,
+              "totalTimeMs": 645739,
+              "bestLapMs": 645712,
+              "laps": 1,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Aditya",
+              "driverKey": "Aditya",
+              "guid": "76561198123547304",
+              "carId": 29,
+              "car": "cr_touge_s2000",
+              "position": 17,
+              "totalTimeMs": 676155,
+              "bestLapMs": 676162,
+              "laps": 1,
+              "ballast": 0,
+              "restrictor": 0
+            },
+            {
+              "driver": "Moses L",
+              "driverKey": "Moses L",
+              "guid": "76561197961436096",
+              "carId": 24,
+              "car": "cr_touge_evo9",
+              "position": 18,
+              "totalTimeMs": 1036270,
+              "bestLapMs": 694729,
+              "laps": 1,
+              "ballast": 0,
+              "restrictor": 0
+            }
+          ],
+          "contacts": [
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Ben",
+              "driver2": "Kevin H",
+              "impactSpeed": 5.6,
+              "worldPosition": {
+                "x": 343.7,
+                "z": 1629.7
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "DK",
+              "driver2": "Ben",
+              "impactSpeed": 4.0,
+              "worldPosition": {
+                "x": 161.5,
+                "z": 1742.6
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Ben",
+              "driver2": "Colin",
+              "impactSpeed": 9.2,
+              "worldPosition": {
+                "x": 139.7,
+                "z": 1754.3
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "DK",
+              "driver2": "Gunz71",
+              "impactSpeed": 22.6,
+              "worldPosition": {
+                "x": -334.2,
+                "z": 2322.1
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "DK",
+              "driver2": "Gunz71",
+              "impactSpeed": 7.7,
+              "worldPosition": {
+                "x": -424.9,
+                "z": 2333.6
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Bill",
+              "driver2": "Chris",
+              "impactSpeed": 49.5,
+              "worldPosition": {
+                "x": -467.9,
+                "z": 2362.3
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Kevin H",
+              "driver2": "Colin",
+              "impactSpeed": 8.9,
+              "worldPosition": {
+                "x": -361.7,
+                "z": 2329.5
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Walnut",
+              "driver2": "Allan",
+              "impactSpeed": 8.6,
+              "worldPosition": {
+                "x": -401.2,
+                "z": 2326.6
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Allan",
+              "driver2": "Bill",
+              "impactSpeed": 96.3,
+              "worldPosition": {
+                "x": -477.0,
+                "z": 2370.2
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Ben",
+              "driver2": "Chris",
+              "impactSpeed": 12.3,
+              "worldPosition": {
+                "x": -465.9,
+                "z": 2359.0
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Chris",
+              "driver2": "Ben",
+              "impactSpeed": 13.2,
+              "worldPosition": {
+                "x": -475.7,
+                "z": 2365.9
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Bill",
+              "driver2": "Kevin H",
+              "impactSpeed": 70.7,
+              "worldPosition": {
+                "x": -473.8,
+                "z": 2364.9
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Timmy",
+              "driver2": "Kevin H",
+              "impactSpeed": 12.8,
+              "worldPosition": {
+                "x": -1364.9,
+                "z": 2858.0
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Josie",
+              "driver2": "Walnut",
+              "impactSpeed": 10.5,
+              "worldPosition": {
+                "x": -591.9,
+                "z": 2336.9
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Josie",
+              "driver2": "Timmy",
+              "impactSpeed": 46.0,
+              "worldPosition": {
+                "x": -660.5,
+                "z": 2187.9
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Gunz71",
+              "driver2": "Kevin H",
+              "impactSpeed": 8.8,
+              "worldPosition": {
+                "x": -2562.4,
+                "z": -5.3
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Heyzeus",
+              "driver2": "Allan",
+              "impactSpeed": 9.7,
+              "worldPosition": {
+                "x": -1005.9,
+                "z": -1997.1
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Allan",
+              "driver2": "Kevin H",
+              "impactSpeed": 25.2,
+              "worldPosition": {
+                "x": -479.4,
+                "z": -1954.8
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Walnut",
+              "driver2": "Allen Q",
+              "impactSpeed": 31.8,
+              "worldPosition": {
+                "x": 3266.5,
+                "z": -1668.9
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Chris",
+              "driver2": "DK",
+              "impactSpeed": 11.3,
+              "worldPosition": {
+                "x": 3198.0,
+                "z": -977.0
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Allan",
+              "driver2": "Colin",
+              "impactSpeed": 41.9,
+              "worldPosition": {
+                "x": 3359.0,
+                "z": -1494.3
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Gunz71",
+              "driver2": "Heyzeus",
+              "impactSpeed": 12.9,
+              "worldPosition": {
+                "x": 3483.3,
+                "z": -1040.3
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Allen Q",
+              "driver2": "Allan",
+              "impactSpeed": 21.5,
+              "worldPosition": {
+                "x": -1185.6,
+                "z": 2824.2
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Ben",
+              "driver2": "Bill",
+              "impactSpeed": 12.4,
+              "worldPosition": {
+                "x": -999.7,
+                "z": -1989.9
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Gunz71",
+              "driver2": "Kevin H",
+              "impactSpeed": 9.0,
+              "worldPosition": {
+                "x": -451.7,
+                "z": -1966.2
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Kevin H",
+              "driver2": "Gunz71",
+              "impactSpeed": 15.4,
+              "worldPosition": {
+                "x": -443.0,
+                "z": -1977.8
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Gunz71",
+              "driver2": "Kevin H",
+              "impactSpeed": 22.8,
+              "worldPosition": {
+                "x": -440.5,
+                "z": -1982.1
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Bill",
+              "driver2": "Colin",
+              "impactSpeed": 33.9,
+              "worldPosition": {
+                "x": -473.1,
+                "z": -1960.3
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Josie",
+              "driver2": "Donald",
+              "impactSpeed": 7.0,
+              "worldPosition": {
+                "x": 1732.6,
+                "z": -1431.0
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Gunz71",
+              "driver2": "Ben",
+              "impactSpeed": 8.3,
+              "worldPosition": {
+                "x": 2743.4,
+                "z": -1888.7
+              }
+            },
+            {
+              "lap": null,
+              "lapConfidence": "unknown",
+              "driver1": "Ben",
+              "driver2": "Gunz71",
+              "impactSpeed": 9.4,
+              "worldPosition": {
+                "x": 2733.4,
+                "z": -1875.9
+              }
+            }
+          ],
+          "pace": {
+            "James": {
+              "avgMs": 551803,
+              "medianMs": 551803,
+              "bestMs": 551803,
+              "lapsUsed": 1
+            },
+            "Gunz71": {
+              "avgMs": 626313,
+              "medianMs": 626313,
+              "bestMs": 626313,
+              "lapsUsed": 1
+            },
+            "Colin": {
+              "avgMs": 592182,
+              "medianMs": 592182,
+              "bestMs": 592182,
+              "lapsUsed": 1
+            },
+            "Timmy": {
+              "avgMs": 589128,
+              "medianMs": 589128,
+              "bestMs": 589128,
+              "lapsUsed": 1
+            },
+            "DK": {
+              "avgMs": 556940,
+              "medianMs": 556940,
+              "bestMs": 556940,
+              "lapsUsed": 1
+            },
+            "Kevin H": {
+              "avgMs": 585191,
+              "medianMs": 585191,
+              "bestMs": 585191,
+              "lapsUsed": 1
+            },
+            "Allen Q": {
+              "avgMs": 583599,
+              "medianMs": 583599,
+              "bestMs": 583599,
+              "lapsUsed": 1
+            },
+            "Ben": {
+              "avgMs": 588163,
+              "medianMs": 588163,
+              "bestMs": 588163,
+              "lapsUsed": 1
+            },
+            "Allan": {
+              "avgMs": 578107,
+              "medianMs": 578107,
+              "bestMs": 578107,
+              "lapsUsed": 1
+            },
+            "Heyzeus": {
+              "avgMs": 556853,
+              "medianMs": 556853,
+              "bestMs": 556853,
+              "lapsUsed": 1
+            },
+            "Donald": {
+              "avgMs": 564514,
+              "medianMs": 564514,
+              "bestMs": 564514,
+              "lapsUsed": 1
+            },
+            "Chris": {
+              "avgMs": 546476,
+              "medianMs": 546476,
+              "bestMs": 546476,
+              "lapsUsed": 1
+            },
+            "Walnut": {
+              "avgMs": 550703,
+              "medianMs": 550703,
+              "bestMs": 550703,
+              "lapsUsed": 1
+            },
+            "Josie": {
+              "avgMs": 548559,
+              "medianMs": 548559,
+              "bestMs": 548559,
+              "lapsUsed": 1
+            },
+            "JingTang": {
+              "avgMs": 606880,
+              "medianMs": 606880,
+              "bestMs": 606880,
+              "lapsUsed": 1
+            }
+          },
+          "qualVsRace": {
+            "James": {
+              "qualPosition": 4,
+              "finishPosition": 1,
+              "delta": 3
+            },
+            "Chris": {
+              "qualPosition": 3,
+              "finishPosition": 2,
+              "delta": 1
+            },
+            "Josie": {
+              "qualPosition": 1,
+              "finishPosition": 4,
+              "delta": -3
+            },
+            "Donald": {
+              "qualPosition": 5,
+              "finishPosition": 5,
+              "delta": 0
+            },
+            "Walnut": {
+              "qualPosition": 2,
+              "finishPosition": 6,
+              "delta": -4
+            },
+            "Allan": {
+              "qualPosition": 6,
+              "finishPosition": 8,
+              "delta": -2
+            },
+            "Allen Q": {
+              "qualPosition": 8,
+              "finishPosition": 9,
+              "delta": -1
+            },
+            "Kevin H": {
+              "qualPosition": 9,
+              "finishPosition": 10,
+              "delta": -1
+            },
+            "Ben": {
+              "qualPosition": 7,
+              "finishPosition": 12,
+              "delta": -5
+            },
+            "JingTang": {
+              "qualPosition": 11,
+              "finishPosition": 13,
+              "delta": -2
+            },
+            "Timmy": {
+              "qualPosition": 10,
+              "finishPosition": 14,
+              "delta": -4
+            }
+          }
+        }
+      },
+      "practice": [],
+      "provenance": {
+        "sourceFiles": [
+          {
+            "name": "2026_12_15_21_57_QUALIFY.json",
+            "sha256": "742aafc39c28f17ea8c5b71bc1f64b0840e1af8bfa97dc39d26567752d5d35ce",
+            "type": "QUALIFY",
+            "role": "qual1"
+          },
+          {
+            "name": "2026_12_15_22_28_RACE.json",
+            "sha256": "fb204e45c2552f3d3f84475df0262d113e17dde37de36065ff187f01f418c81d",
+            "type": "RACE",
+            "role": "race1"
+          },
+          {
+            "name": "2026_12_15_22_55_RACE.json",
+            "sha256": "3853875e765d458094591c10e4a6697140fbaadfa7c5d2be6bb948ff00bedc42",
+            "type": "RACE",
+            "role": "race2"
+          }
+        ],
+        "droppedFiles": [],
+        "notes": []
+      },
+      "venueOrder": 3
     }
   ]
 }

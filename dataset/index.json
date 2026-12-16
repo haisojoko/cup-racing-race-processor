@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generator": "cup-racing-race-processor 0.3.0",
-  "lastUpdated": "2026-12-09T07:18:49.725516+00:00",
+  "lastUpdated": "2026-12-16T04:08:45.624990+00:00",
   "seasons": {
     "S10": {
       "file": "seasons/S10.json",
@@ -1276,6 +1276,17 @@
           "qualifying": 2,
           "practice": 0,
           "drivers": 25
+        },
+        {
+          "eventId": "2026-12-15-ks-nordschleife",
+          "venue": "Nordschleife Cup",
+          "venueOrder": 3,
+          "date": "2026-12-15",
+          "track": "csp/2144/../ks_nordschleife",
+          "races": 2,
+          "qualifying": 1,
+          "practice": 0,
+          "drivers": 18
         }
       ],
       "drivers": [
@@ -1303,6 +1314,7 @@
         "Joyce",
         "Kevin H",
         "Lee",
+        "Moses L",
         "Timmy",
         "Toby",
         "Walnut"
